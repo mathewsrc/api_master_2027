@@ -9,8 +9,12 @@ Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiti
 | Módulo | Lições |
 | --- | --- |
 | 01 a 06 | Fundamentos, escala, contratos, confiabilidade, segurança e governança (13 lições) |
-| 07 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda (WAF, CloudFront, APIs privadas), observabilidade e resiliência |
-| 08 APIs com Kong | Services, routes e plugins, autenticação, rate limiting, produção (decK, DB-less, hybrid) e observabilidade |
+| 07 Segurança por design | Modelagem de ameaças, zero trust, BOPLA e BFLA, design seguro de schemas, abuso de fluxos e SSRF, tokens vinculados e OIDC, detecção e testes |
+| 08 OpenAPI e design-first | Anatomia do OpenAPI, JSON Schema e composição, design-first, coleções (filtros, paginação, ordenação), erros com problem+json, versionamento e checklist de lançamento |
+| 09 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda, observabilidade e resiliência |
+| 10 APIs com Kong | Services, routes e plugins, autenticação, rate limiting, produção e observabilidade |
+
+Os módulos 07 e 08 foram revisados com base nos livros *Secure APIs* (José Haro Peralta) e *Designing APIs with Swagger and OpenAPI* (Ponelat e Rosenstock). O texto é original; os livros são a referência para aprofundar.
 
 ## Rodar localmente
 
@@ -37,6 +41,7 @@ src/
   app/                    rotas: / · /aprender/[slug] · /praticar · /praticar/[id] · /cheatsheets
   components/
     Scene.tsx             diagrama SVG animado (nós, fluxos, pacotes)
+    Glyph.tsx             ícones animados (um por tipo de nó; animações em globals.css, .ic-*)
     LessonPlayer.tsx      passos, teclado (← → R Espaço), progresso
     PracticeRunner.tsx    incidente, ponto fraco e quiz
     Shell.tsx             barra lateral, abas, tema, busca

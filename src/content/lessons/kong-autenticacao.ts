@@ -21,7 +21,7 @@ export const kongAutenticacao: Lesson = {
     { id: "kong", kind: "gateway", label: "Kong Gateway", x: 390, y: 220 },
     { id: "api", kind: "server", label: "API Pedidos", x: 680, y: 220 },
     { id: "idp", kind: "auth", label: "IdP (OIDC)", x: 100, y: 60 },
-    { id: "cons", kind: "doc", label: "Consumers", x: 390, y: 60 },
+    { id: "cons", kind: "key", label: "Consumers", x: 390, y: 60 },
   ],
   steps: [
     {

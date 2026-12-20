@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Flow, FlowTone, NodeKind, SceneNode } from "@/content/types";
+import type { Flow, FlowTone, SceneNode } from "@/content/types";
+import { Icon } from "./Glyph";
 
 const W = 164;
 const H = 78;
@@ -37,120 +38,6 @@ function wrap(text: string, max: number, maxLines: number): string[] {
     return kept;
   }
   return lines;
-}
-
-/** Ícones simples desenhados numa grade de 24 x 24. */
-function Icon({ kind }: { kind: NodeKind }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-  switch (kind) {
-    case "user":
-      return (
-        <g {...common}>
-          <circle cx="12" cy="8" r="3.5" />
-          <path d="M5 20c0-4 3-6 7-6s7 2 7 6" />
-        </g>
-      );
-    case "client":
-    case "browser":
-      return (
-        <g {...common}>
-          <rect x="3" y="4" width="18" height="15" rx="2" />
-          <path d="M3 9h18" />
-          <circle cx="6" cy="6.5" r=".6" />
-        </g>
-      );
-    case "server":
-      return (
-        <g {...common}>
-          <rect x="3" y="4" width="18" height="6" rx="1.5" />
-          <rect x="3" y="14" width="18" height="6" rx="1.5" />
-          <path d="M7 7h.01M7 17h.01" />
-        </g>
-      );
-    case "service":
-      return (
-        <g {...common}>
-          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
-          <circle cx="12" cy="12" r="2.5" />
-        </g>
-      );
-    case "db":
-      return (
-        <g {...common}>
-          <ellipse cx="12" cy="6" rx="8" ry="3" />
-          <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
-          <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
-        </g>
-      );
-    case "cache":
-      return (
-        <g {...common}>
-          <path d="M13 3L5 13h6l-1 8 8-10h-6z" />
-        </g>
-      );
-    case "lb":
-      return (
-        <g {...common}>
-          <circle cx="12" cy="5" r="2" />
-          <path d="M12 7v4M12 11L5 17M12 11l7 6M12 11v6" />
-          <circle cx="5" cy="19" r="2" />
-          <circle cx="12" cy="19" r="2" />
-          <circle cx="19" cy="19" r="2" />
-        </g>
-      );
-    case "gateway":
-      return (
-        <g {...common}>
-          <path d="M4 21V10a8 8 0 0116 0v11" />
-          <path d="M9 21v-6a3 3 0 016 0v6" />
-        </g>
-      );
-    case "queue":
-      return (
-        <g {...common}>
-          <rect x="2.5" y="8" width="5" height="8" rx="1" />
-          <rect x="9.5" y="8" width="5" height="8" rx="1" />
-          <rect x="16.5" y="8" width="5" height="8" rx="1" />
-        </g>
-      );
-    case "auth":
-      return (
-        <g {...common}>
-          <rect x="5" y="11" width="14" height="9" rx="2" />
-          <path d="M8 11V8a4 4 0 018 0v3" />
-          <path d="M12 15v2" />
-        </g>
-      );
-    case "cdn":
-      return (
-        <g {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-        </g>
-      );
-    case "attacker":
-      return (
-        <g {...common}>
-          <path d="M12 3l9 16H3z" />
-          <path d="M12 10v4M12 17h.01" />
-        </g>
-      );
-    case "monitor":
-      return (
-        <g {...common}>
-          <rect x="3" y="4" width="18" height="14" rx="2" />
-          <path d="M6 14l3-4 3 3 3-5 3 4" />
-          <path d="M9 21h6" />
-        </g>
-      );
-    case "doc":
-      return (
-        <g {...common}>
-          <path d="M6 3h8l4 4v14H6z" />
-          <path d="M14 3v4h4M9 12h6M9 16h6" />
-        </g>
-      );
-  }
 }
 
 const FLOW_COLOR: Record<FlowTone, string> = {

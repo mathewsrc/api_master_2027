@@ -1,5 +1,6 @@
 "use client";
 
+import { Glyph } from "./Glyph";
 import Link from "next/link";
 import { cssVars } from "@/lib/css";
 import { usePathname } from "next/navigation";
@@ -104,7 +105,7 @@ export default function Shell({ nav, search, children }: { nav: NavModule[]; sea
           return (
             <div className="mod" key={m.id} style={cssVars({ "--c": m.color })}>
               <button type="button" onClick={() => setExpanded((e) => ({ ...e, [m.id]: !isOpen }))} aria-expanded={isOpen}>
-                <span className="dot" />
+                <span className="mod-ic"><Glyph kind={m.icon} size={18} animated={isOpen} /></span>
                 {m.number}. {m.title}
                 <span className="count">
                   {doneIn}/{m.lessons.length}

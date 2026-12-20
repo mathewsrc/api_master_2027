@@ -59,7 +59,7 @@ export const restEContratos: Lesson = {
       short: "Erros",
       tag: "ideia",
       body: [
-        "Um erro útil diz o que houve e o que corrigir. Padronize o formato em toda a API, por exemplo <b>Problem Details</b> (RFC 9457): <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>.",
+        "Um erro útil diz o que houve e o que corrigir. Padronize o formato em toda a API, por exemplo <b>Problem Details</b> (RFC 9457): <code>type</code> (URI do tipo de erro), <code>title</code>, <code>status</code>, <code>detail</code> e <code>instance</code>, com o tipo de mídia <code>application/problem+json</code>.",
         "Para validação, liste cada campo com problema. Não vaze stack trace nem mensagens internas.",
       ],
       idea: "Um único formato de erro em todas as rotas.",
@@ -103,7 +103,7 @@ export const restEContratos: Lesson = {
       tag: "caso",
       body: [
         "Alguém remove o campo <code>total</code> da resposta porque \"ninguém usa\". O app do cliente espera o campo, não o encontra e quebra em produção.",
-        "<b>Compatível:</b> adicionar campo opcional, nova rota. <b>Incompatível:</b> remover ou renomear campo, mudar tipo ou significado, tornar um parâmetro opcional obrigatório.",
+        "<b>Compatível:</b> adicionar campo opcional na requisição, adicionar campo na resposta, nova rota. <b>Incompatível:</b> remover ou renomear campo, mudar tipo, restrição ou significado, tornar um parâmetro opcional obrigatório, adicionar campo obrigatório na requisição.",
       ],
       watch: "Você não conhece todos os clientes. Trate toda remoção como incompatível até provar o contrário.",
       scene: {

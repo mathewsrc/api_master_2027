@@ -16,7 +16,10 @@ export type NodeKind =
   | "cdn"
   | "attacker"
   | "monitor"
-  | "doc";
+  | "doc"
+  | "shield"
+  | "key"
+  | "bot";
 
 export type Tone = "ok" | "warn" | "bad" | "dim" | "info";
 
@@ -92,6 +95,8 @@ export interface Lesson {
 
 export interface Module {
   id: string;
+  /** Ícone animado usado na trilha e nos cartões. */
+  icon: NodeKind;
   number: string;
   title: string;
   color: string;
