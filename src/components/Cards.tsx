@@ -22,7 +22,7 @@ export function LessonCard(props: { slug: string; title: string; summary: string
   );
 }
 
-const PRACTICE_ICON: Record<PracticeKind, NodeKind> = { incident: "monitor", weak: "shield", quiz: "doc", cards: "doc", match: "key", order: "queue", sort: "lb", speed: "cache", bug: "bot", cloze: "doc", request: "client", duel: "attacker", arch: "gateway", log: "monitor" };
+const PRACTICE_ICON: Record<PracticeKind, NodeKind> = { incident: "monitor", weak: "shield", quiz: "doc", cards: "doc", match: "key", order: "queue", sort: "lb", speed: "cache", bug: "bot", cloze: "doc", request: "client", duel: "attacker", arch: "gateway", log: "monitor", story: "user", patch: "bot", term: "key", detective: "monitor", memory: "cache" };
 
 export function PracticeCard(props: { kind: PracticeKind; id: string; title: string; blurb: string; level: string; minutes: number; lessonTitle: string }) {
   const p = useProgress().practice[props.id];

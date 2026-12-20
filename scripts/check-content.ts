@@ -109,6 +109,43 @@ for (const p of PRACTICE) {
   } else if (p.kind === "log") {
     if (p.culprit < 0 || p.culprit >= p.lines.length) err(`${ctx}: linha culpada inválida`);
     if (p.answer < 0 || p.answer >= p.options.length) err(`${ctx}: resposta fora do intervalo`);
+  } else if (p.kind === "story") {
+    const ids = Object.keys(p.nodes);
+    if (!p.nodes[p.start]) err(`${ctx}: início "${p.start}" inexistente`);
+    const reach = new Set<string>();
+    const walk = (id: string) => {
+      if (reach.has(id) || !p.nodes[id]) return;
+      reach.add(id);
+      p.nodes[id].choices?.forEach((c) => walk(c.next));
+    };
+    walk(p.start);
+    ids.forEach((id) => {
+      const n = p.nodes[id];
+      if (!n.end && (!n.choices || n.choices.length < 2)) err(`${ctx}: nó ${id} sem final e com menos de 2 escolhas`);
+      if (n.end && !n.lesson) err(`${ctx}: final ${id} sem lição`);
+      n.choices?.forEach((c) => p.nodes[c.next] || err(`${ctx}: ${id} aponta para "${c.next}" inexistente`));
+      if (!reach.has(id)) err(`${ctx}: nó ${id} inalcançável`);
+    });
+    const ends = ids.filter((id) => p.nodes[id].end);
+    if (!ends.some((id) => p.nodes[id].end === "good")) err(`${ctx}: sem final bom`);
+    if (!ends.some((id) => p.nodes[id].end === "bad")) err(`${ctx}: sem final ruim`);
+  } else if (p.kind === "patch") {
+    p.fixes.forEach((x, i) => {
+      if (x.line < 0 || x.line >= p.code.length) err(`${ctx}: correção ${i + 1} com linha inválida`);
+      if (x.answer < 0 || x.answer >= x.options.length || x.options.length < 3) err(`${ctx}: correção ${i + 1} com opções inválidas`);
+    });
+    if (new Set(p.fixes.map((x) => x.line)).size !== p.fixes.length) err(`${ctx}: duas correções na mesma linha`);
+  } else if (p.kind === "term") {
+    if (!/^[A-Z]{4,12}$/.test(p.answer)) err(`${ctx}: resposta deve ter 4 a 12 letras de A a Z`);
+    if (p.clues.length < 3) err(`${ctx}: precisa de pelo menos 3 dicas`);
+  } else if (p.kind === "detective") {
+    if (p.budget >= p.clues.length || p.budget < 2) err(`${ctx}: orçamento de pistas inválido`);
+    if (p.clues.filter((c) => c.relevant).length < 2 || p.clues.filter((c) => c.relevant).length > p.budget) err(`${ctx}: pistas relevantes devem ser de 2 até o orçamento`);
+    if (p.answer < 0 || p.answer >= p.options.length) err(`${ctx}: resposta fora do intervalo`);
+  } else if (p.kind === "memory") {
+    if (p.pairs.length < 6 || p.pairs.length > 8) err(`${ctx}: o jogo da memória usa de 6 a 8 pares`);
+    const all = p.pairs.flatMap((x) => [x.a, x.b]);
+    if (new Set(all).size !== all.length) err(`${ctx}: cartas repetidas`);
   } else if (p.kind === "sort") {
     if (p.items.length < 6) err(`${ctx}: menos de 6 itens`);
     const used = new Set(p.items.map((i) => i.bucket));

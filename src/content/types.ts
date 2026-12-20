@@ -298,7 +298,54 @@ export interface LogHunt extends GameBase {
   why: string;
 }
 
-export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed | Bug | Cloze | RequestSim | Duel | Arch | LogHunt;
+/** Aventura: história ramificada. Cada decisão leva a uma consequência e há finais bons, medianos e ruins. */
+export interface Story extends GameBase {
+  kind: "story";
+  intro: string;
+  start: string;
+  nodes: Record<string, { text: string; choices?: { label: string; next: string }[]; end?: "good" | "ok" | "bad"; lesson?: string }>;
+}
+
+/** Conserte o código: para cada linha problemática, escolha a correção certa. */
+export interface Patch extends GameBase {
+  kind: "patch";
+  situation: string;
+  language: string;
+  code: string[];
+  fixes: { line: number; question: string; options: string[]; answer: number; fixed: string; why: string }[];
+}
+
+/** Decifre o termo: adivinhe a palavra com dicas, no estilo Wordle. */
+export interface Term extends GameBase {
+  kind: "term";
+  situation: string;
+  /** Só letras de A a Z, sem acento. */
+  answer: string;
+  /** Como mostrar a resposta com acento, se precisar. */
+  display?: string;
+  clues: string[];
+  why: string;
+}
+
+/** Investigação: abra um número limitado de pistas e aponte a causa. */
+export interface Detective extends GameBase {
+  kind: "detective";
+  situation: string;
+  budget: number;
+  clues: { label: string; text: string; relevant: boolean }[];
+  question: string;
+  options: string[];
+  answer: number;
+  why: string;
+}
+
+/** Jogo da memória: encontre os pares escondidos. */
+export interface Memory extends GameBase {
+  kind: "memory";
+  pairs: { a: string; b: string }[];
+}
+
+export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed | Bug | Cloze | RequestSim | Duel | Arch | LogHunt | Story | Patch | Term | Detective | Memory;
 export type PracticeKind = PracticeItem["kind"];
 
 export interface CheatCard {

@@ -17,6 +17,11 @@ import RequestBuilder from "./practice/RequestBuilder";
 import DuelGame from "./practice/DuelGame";
 import ArchBuilder from "./practice/ArchBuilder";
 import LogDebug from "./practice/LogDebug";
+import StoryGame from "./practice/StoryGame";
+import PatchGame from "./practice/PatchGame";
+import TermGame from "./practice/TermGame";
+import DetectiveGame from "./practice/DetectiveGame";
+import MemoryGame from "./practice/MemoryGame";
 import type { Incident, PracticeItem, Quiz, WeakPoint } from "@/content/types";
 
 function Incidente({ item }: { item: Incident }) {
@@ -242,8 +247,18 @@ export default function PracticeRunner({ item, lessonTitle, lessonSlug }: { item
           <DuelGame item={item} nextHref={nextHref} />
         ) : item.kind === "arch" ? (
           <ArchBuilder item={item} nextHref={nextHref} />
-        ) : (
+        ) : item.kind === "log" ? (
           <LogDebug item={item} nextHref={nextHref} />
+        ) : item.kind === "story" ? (
+          <StoryGame item={item} nextHref={nextHref} />
+        ) : item.kind === "patch" ? (
+          <PatchGame item={item} nextHref={nextHref} />
+        ) : item.kind === "term" ? (
+          <TermGame item={item} nextHref={nextHref} />
+        ) : item.kind === "detective" ? (
+          <DetectiveGame item={item} nextHref={nextHref} />
+        ) : (
+          <MemoryGame item={item} nextHref={nextHref} />
         )}
       </div>
       <p style={{ marginTop: 22, color: "var(--muted)" }}>

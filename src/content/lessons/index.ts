@@ -35,6 +35,14 @@ import { kongAutenticacao } from "./kong-autenticacao";
 import { kongRateLimiting } from "./kong-rate-limiting";
 import { kongEmProducao } from "./kong-em-producao";
 import { kongObservabilidade } from "./kong-observabilidade";
+import { modelagemDeDominio } from "./modelagem-de-dominio";
+import { mocksEGeracaoDeCodigo } from "./mocks-e-geracao-de-codigo";
+import { mudancasNoContratoComGit } from "./mudancas-no-contrato-com-git";
+import { experienciaDoDesenvolvedor } from "./experiencia-do-desenvolvedor";
+import { programaDeSeguranca } from "./programa-de-seguranca";
+import { inventarioEConsumoInseguro } from "./inventario-e-consumo-inseguro";
+import { fapiEOpenBanking } from "./fapi-e-open-banking";
+import { ddosEDenialOfWallet } from "./ddos-e-denial-of-wallet";
 
 /** A ordem aqui é a ordem da trilha. */
 export const LESSONS: Lesson[] = [
@@ -74,6 +82,14 @@ export const LESSONS: Lesson[] = [
   kongRateLimiting,
   kongEmProducao,
   kongObservabilidade,
+  modelagemDeDominio,
+  mocksEGeracaoDeCodigo,
+  mudancasNoContratoComGit,
+  experienciaDoDesenvolvedor,
+  programaDeSeguranca,
+  inventarioEConsumoInseguro,
+  fapiEOpenBanking,
+  ddosEDenialOfWallet,
 ];
 
 export const lessonBySlug = (slug: string) => LESSONS.find((l) => l.slug === slug);

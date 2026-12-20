@@ -10,6 +10,11 @@ export const metadata: Metadata = { title: "Praticar" };
 const GROUPS: PracticeGroup[] = [
   { kind: "incident", label: "Incidentes", icon: "monitor", title: "Resolva o incidente", text: "Algo está pegando fogo. Escolha uma correção e veja o que ela faz com o sistema." },
   { kind: "weak", label: "Ponto fraco", icon: "shield", title: "Ache o ponto fraco", text: "O diagrama é a pergunta: clique nas partes que cedem primeiro." },
+  { kind: "story", label: "Aventura", icon: "user", title: "Aventuras", text: "Histórias em que cada decisão tem consequência. Há finais bons, medianos e ruins." },
+  { kind: "patch", label: "Conserte o código", icon: "bot", title: "Conserte o código", text: "Para cada linha problemática, escolha a correção certa e veja o código melhorar." },
+  { kind: "detective", label: "Detetive", icon: "monitor", title: "Detetive de incidentes", text: "Você tem poucas pistas. Escolha bem o que abrir e aponte a causa." },
+  { kind: "term", label: "Decifre o termo", icon: "key", title: "Decifre o termo", text: "Adivinhe a palavra em seis tentativas, com dicas que aparecem a cada erro." },
+  { kind: "memory", label: "Memória", icon: "cache", title: "Jogo da memória", text: "Vire as cartas e junte cada termo à sua definição." },
   { kind: "bug", label: "Caça ao bug", icon: "bot", title: "Caça ao bug", text: "Leia o trecho de código ou de spec e clique nas linhas vulneráveis." },
   { kind: "duel", label: "Atacante x defensor", icon: "attacker", title: "Atacante x defensor", text: "Um ataque por rodada. Escolha a defesa que segura, ou a API perde integridade." },
   { kind: "request", label: "Requisição", icon: "client", title: "Monte a requisição", text: "Escolha método, headers e token e veja o que a API responde." },

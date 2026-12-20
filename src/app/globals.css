@@ -472,3 +472,39 @@ button.codeline:hover:not(:disabled) { background: var(--accent-soft); }
 .gauge.ok .g-bar i { background: var(--good); }
 .gauge.ok .g-top b { color: var(--good); }
 .gauge.bad .g-top b { color: var(--bad); }
+
+/* ---------- Terceira leva de dinâmicas ---------- */
+.opt.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+.story-log { display: grid; gap: 10px; }
+.story-beat { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 16px; opacity: .75; }
+.story-beat.now { opacity: 1; border-color: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.07); animation: pop .3s ease; }
+.story-beat p { margin: 0; line-height: 1.5; }
+.story-choice { margin-top: 8px !important; color: var(--muted); font-size: 13.5px; font-style: italic; }
+.term-clues { margin-bottom: 14px; }
+.term-clues p { margin: 4px 0; font-size: 14.5px; }
+.term-grid { display: grid; gap: 6px; justify-content: center; margin: 12px 0 16px; }
+.term-cell { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 8px; font-weight: 800; font-size: 20px; background: var(--panel); color: var(--ink); }
+.term-cell.typing { border-color: var(--muted); }
+.term-cell.ok { background: var(--good); border-color: var(--good); color: #fff; }
+.term-cell.near { background: var(--warn); border-color: var(--warn); color: #fff; }
+.term-cell.no { background: var(--panel-2); color: var(--muted); }
+.term-kb { display: grid; gap: 6px; justify-items: center; }
+.term-row { display: flex; gap: 5px; }
+.key { min-width: 34px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; padding: 0 8px; }
+.key.wide { padding: 0 12px; font-size: 13px; }
+.key.ok { background: var(--good); color: #fff; border-color: var(--good); }
+.key.near { background: var(--warn); color: #fff; border-color: var(--warn); }
+.key.no { opacity: .4; }
+.clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.clue { text-align: left; border: 1px dashed var(--muted); background: var(--panel-2); border-radius: 12px; padding: 12px 14px; cursor: pointer; font: inherit; color: var(--ink); display: grid; gap: 4px; align-content: start; min-height: 74px; }
+.clue em { color: var(--muted); font-size: 13px; font-style: normal; }
+.clue span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; }
+.clue.open { border-style: solid; background: var(--panel); }
+.clue.open.key { border-color: var(--good); }
+.clue:disabled { cursor: default; opacity: .55; }
+.hearts i.pista { color: var(--accent); }
+.mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 640px) { .mem-grid { grid-template-columns: repeat(3, 1fr); } }
+.mem-tile { min-height: 84px; border: 1px solid var(--line); border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: inherit; font-weight: 700; font-size: 22px; padding: 8px; cursor: pointer; transition: transform .25s, background .2s; }
+.mem-tile.up { background: var(--panel); color: var(--ink); font-size: 13.5px; font-weight: 600; transform: rotateY(0); }
+.mem-tile.done { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--panel)); }
