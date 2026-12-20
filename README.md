@@ -50,7 +50,8 @@ src/
     lessons/*.ts          uma lição por arquivo
     practice.ts           exercícios clássicos
     practice-games.ts     exercícios gamificados (cards, match, order, sort, speed)
-    practice-games2.ts    mais dinâmicas (bug, cloze, request, duel, arch, log)
+    practice-games2.ts    primeiras dinâmicas de bug, cloze, request, duel, arch e log
+    practice-games3..5.ts mais exercícios de cada dinâmica (10 ou mais por tipo)
     cheatsheets.ts        folhas de consulta
     types.ts              modelo de dados
   lib/                    progresso (localStorage) e resolução de cena
