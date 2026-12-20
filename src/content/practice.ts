@@ -10,6 +10,10 @@ import { CONTRATOS_1 } from "./practice-ct1";
 import { CONTRATOS_2 } from "./practice-ct2";
 import { CONTRATOS_3 } from "./practice-ct3";
 import { CONTRATOS_4 } from "./practice-ct4";
+import { NOVO_AWS } from "./practice-n1";
+import { NOVO_CICD } from "./practice-n2";
+import { NOVO_OPA } from "./practice-n3";
+import { CONTRATOS_5 } from "./practice-ct5";
 import { ADV_1 } from "./practice-adv1";
 import { ADV_2 } from "./practice-adv2";
 import { ADV_3 } from "./practice-adv3";
@@ -765,4 +769,4 @@ const BASE_PRACTICE: PracticeItem[] = [
   },
 ];
 
-export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE, ...GAME_PRACTICE_2, ...GAME_PRACTICE_3, ...GAME_PRACTICE_4, ...GAME_PRACTICE_5, ...GAME_PRACTICE_6, ...GAME_PRACTICE_7, ...ADV_1, ...ADV_2, ...ADV_3, ...ADV_4, ...ADV_5, ...ADV_6, ...ADV_7, ...CONTRATOS_1, ...CONTRATOS_2, ...CONTRATOS_3, ...CONTRATOS_4];
+export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE, ...GAME_PRACTICE_2, ...GAME_PRACTICE_3, ...GAME_PRACTICE_4, ...GAME_PRACTICE_5, ...GAME_PRACTICE_6, ...GAME_PRACTICE_7, ...ADV_1, ...ADV_2, ...ADV_3, ...ADV_4, ...ADV_5, ...ADV_6, ...ADV_7, ...CONTRATOS_1, ...CONTRATOS_2, ...CONTRATOS_3, ...CONTRATOS_4, ...NOVO_AWS, ...NOVO_CICD, ...NOVO_OPA, ...CONTRATOS_5];

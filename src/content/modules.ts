@@ -13,4 +13,6 @@ export const MODULES: Module[] = [
   { id: "kong", icon: "gateway", number: "10", title: "APIs com Kong", color: "#0a8f9c" },
   { id: "dominio", icon: "doc", number: "11", title: "Do domínio ao código", color: "#9a6b1f" },
   { id: "programa", icon: "shield", number: "12", title: "Programa de segurança e ameaças", color: "#2b6f8a" },
+  { id: "cicd", icon: "bot", number: "13", title: "CI/CD com GitHub Actions e Harness", color: "#2f6fdb" },
+  { id: "opa", icon: "key", number: "14", title: "Política como código com OPA", color: "#5b4bc4" },
 ];

@@ -45,6 +45,21 @@ import { fapiEOpenBanking } from "./fapi-e-open-banking";
 import { ddosEDenialOfWallet } from "./ddos-e-denial-of-wallet";
 
 /** A ordem aqui é a ordem da trilha. */
+import { awsXIntegration } from "./aws-x-integration";
+import { awsXExtensoes } from "./aws-x-extensoes";
+import { awsLambdaProxy } from "./aws-lambda-proxy";
+import { awsIntegracaoServicos } from "./aws-integracao-servicos";
+import { awsEstagiosCanarioDominio } from "./aws-estagios-canario-dominio";
+import { awsIacEOpenapi } from "./aws-iac-e-openapi";
+import { githubActionsFundamentos } from "./github-actions-fundamentos";
+import { githubActionsOidcAws } from "./github-actions-oidc-aws";
+import { ciContratoOpenapi } from "./ci-contrato-openapi";
+import { harnessPipelines } from "./harness-pipelines";
+import { harnessEstrategiasDeploy } from "./harness-estrategias-deploy";
+import { opaRegoFundamentos } from "./opa-rego-fundamentos";
+import { opaAutorizacaoApi } from "./opa-autorizacao-api";
+import { opaPoliticasNoPipeline } from "./opa-politicas-no-pipeline";
+
 export const LESSONS: Lesson[] = [
   requestLifecycle,
   loadBalancer,
@@ -90,6 +105,20 @@ export const LESSONS: Lesson[] = [
   inventarioEConsumoInseguro,
   fapiEOpenBanking,
   ddosEDenialOfWallet,
+  awsXIntegration,
+  awsXExtensoes,
+  awsLambdaProxy,
+  awsIntegracaoServicos,
+  awsEstagiosCanarioDominio,
+  awsIacEOpenapi,
+  githubActionsFundamentos,
+  githubActionsOidcAws,
+  ciContratoOpenapi,
+  harnessPipelines,
+  harnessEstrategiasDeploy,
+  opaRegoFundamentos,
+  opaAutorizacaoApi,
+  opaPoliticasNoPipeline,
 ];
 
 export const lessonBySlug = (slug: string) => LESSONS.find((l) => l.slug === slug);
