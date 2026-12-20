@@ -1,2 +1,78 @@
-# api_master
-Repository for learning proposes
+# API Master
+
+Curso interativo em português sobre **APIs, segurança, confiabilidade e governança**. Cada lição é um diagrama animado que você percorre passo a passo. Há exercícios (incidentes, ponto fraco, verificações rápidas), cheatsheets e busca (`Ctrl K`). O progresso fica salvo no navegador.
+
+Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiting, OAuth, JWT, token, endpoint, gateway, retry, timeout, cache.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run check:content  # valida lições, exercícios e cheatsheets
+npm run typecheck
+npm run build
+```
+
+Requer Node 20 ou superior.
+
+## Publicar na Vercel
+
+O projeto é Next.js (App Router) sem variáveis de ambiente nem banco de dados. Com o repositório conectado, cada push na branch principal publica sozinho, e cada branch ganha uma URL de preview. As páginas são geradas estaticamente.
+
+O plano Hobby da Vercel é só para uso pessoal e não comercial. Para uso oficial da empresa, verifique com o time qual plano se aplica.
+
+## Estrutura
+
+```
+src/
+  app/                    rotas: / · /aprender/[slug] · /praticar · /praticar/[id] · /cheatsheets
+  components/
+    Scene.tsx             diagrama SVG animado (nós, fluxos, pacotes)
+    LessonPlayer.tsx      passos, teclado (← → R Espaço), progresso
+    PracticeRunner.tsx    incidente, ponto fraco e quiz
+    Shell.tsx             barra lateral, abas, tema, busca
+  content/
+    modules.ts            módulos da trilha
+    lessons/*.ts          uma lição por arquivo
+    practice.ts           exercícios
+    cheatsheets.ts        folhas de consulta
+    types.ts              modelo de dados
+  lib/                    progresso (localStorage) e resolução de cena
+scripts/check-content.ts  validador de conteúdo
+```
+
+## Como escrever uma lição
+
+Crie `src/content/lessons/minha-licao.ts`, exporte um objeto `Lesson` e adicione-o em `src/content/lessons/index.ts` (a ordem do array é a ordem da trilha).
+
+Uma lição define os **nós base** do diagrama e uma lista de **passos**. Cada passo traz o texto e um `scene` que ajusta a cena: muda nós (`nodes`), esconde um nó com `null`, liga fluxos animados (`flows`) e mostra métricas (`metrics`). Use os atalhos de `lessons/helpers.ts`:
+
+```ts
+import { f, line, m } from "./helpers";
+
+scene: {
+  nodes: { db: { tone: "bad", load: 95 } },            // atualiza o nó "db"
+  flows: [f("api", "db", "SELECT", "bad", 3)],         // from, to, rótulo, tom, pacotes
+  metrics: [m("Latência p95", "480 ms", "warn")],
+}
+```
+
+Regras práticas:
+
+- Coordenadas no espaço 800 x 440. Mantenha os nós a pelo menos ~200 px de distância no eixo X.
+- Rótulos de fluxo curtos (até ~20 caracteres). Textos longos quebram em linhas.
+- `npm run check:content` avisa de fluxos para nós ocultos, nós fora da área e respostas de quiz inválidas.
+
+## Trilha atual
+
+| Módulo | Lições |
+| --- | --- |
+| 01 Fundamentos | Como uma requisição viaja |
+| 02 Escala | Load balancer · Cache |
+| 03 Comunicação e contratos | REST e contratos com OpenAPI · Filas e eventos |
+| 04 Confiabilidade | Rate limiting · Timeouts, retries e idempotência · Observabilidade |
+| 05 Segurança | OAuth2 e OIDC com PKCE · JWT · Autorização e BOLA · OWASP API Security Top 10 |
+| 06 Governança e design systems | Governança de APIs e design systems |
+
+Licença: veja `LICENSE`.
