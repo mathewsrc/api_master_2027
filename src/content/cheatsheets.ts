@@ -2,6 +2,51 @@ import type { CheatCard } from "./types";
 
 export const CHEATSHEETS: CheatCard[] = [
   {
+    id: "x-amazon-apigateway",
+    title: "Extensões x-amazon-apigateway-*",
+    topic: "aws api gateway openapi x-amazon-apigateway integration authorizer validator",
+    rows: [
+      { k: "x-amazon-apigateway-integration", v: "Na operação: type, httpMethod, uri, credentials, requestTemplates, responses." },
+      { k: "type", v: "aws_proxy (Lambda), aws (serviço), http_proxy, http, mock." },
+      { k: "httpMethod", v: "Para invocar a Lambda é sempre POST." },
+      { k: "connectionType: VPC_LINK", v: "Backend privado na VPC, com connectionId do VPC link." },
+      { k: "requestParameters", v: "Mapeia, por exemplo, integration.request.path.id: method.request.path.id." },
+      { k: "x-amazon-apigateway-authorizer", v: "No securityScheme: token, request ou cognito_user_pools." },
+      { k: "x-amazon-apigateway-request-validators", v: "Na raiz; a operação escolhe com x-amazon-apigateway-request-validator." },
+      { k: "x-amazon-apigateway-gateway-responses", v: "Personaliza os erros do próprio gateway (401, 403, 429...)." },
+      { k: "Importar", v: "overwrite ou merge, com failOnWarnings. Depois, crie o deployment." },
+    ],
+  },
+  {
+    id: "gha-oidc-aws",
+    title: "GitHub Actions com OIDC na AWS",
+    topic: "github actions oidc aws iam trust policy sub aud id-token role",
+    rows: [
+      { k: "permissions", v: "id-token: write e contents: read." },
+      { k: "Action", v: "aws-actions/configure-aws-credentials com role-to-assume e aws-region." },
+      { k: "Provedor", v: "token.actions.githubusercontent.com cadastrado no IAM." },
+      { k: "aud", v: "sts.amazonaws.com." },
+      { k: "sub", v: "repo:org/repo:environment:producao (evite curinga)." },
+      { k: "Validade", v: "Credenciais temporárias, cerca de uma hora." },
+      { k: "Boa prática", v: "Um papel por ambiente, permissões mínimas e actions fixadas por SHA." },
+    ],
+  },
+  {
+    id: "rego-basico",
+    title: "Rego e OPA em uma página",
+    topic: "opa rego policy as code allow deny default conftest input data",
+    rows: [
+      { k: "default allow := false", v: "Negar por padrão." },
+      { k: "allow if { ... }", v: "Condições do corpo são um E; várias regras são um OU." },
+      { k: "deny contains msg if { ... }", v: "Acumula violações (Conftest, Harness)." },
+      { k: "input / data", v: "A consulta e os dados de apoio (papéis, tenants)." },
+      { k: "x in lista", v: "Pertinência. some x in lista itera." },
+      { k: "io.jwt.decode_verify", v: "Valida assinatura, emissor e expiração do JWT." },
+      { k: "opa test / fmt / check", v: "Testes, formato e verificação no CI." },
+      { k: "envoy.authz", v: "Pacote do plugin do Envoy: input.attributes.request.http." },
+    ],
+  },
+  {
     id: "status-http",
     title: "Status HTTP que você usa todo dia",
     topic: "http status codes erros sucesso",

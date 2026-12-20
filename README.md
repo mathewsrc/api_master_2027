@@ -11,12 +11,14 @@ Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiti
 | 01 a 06 | Fundamentos, escala, contratos, confiabilidade, segurança e governança (13 lições) |
 | 07 Segurança por design | Modelagem de ameaças, zero trust, BOPLA e BFLA, design seguro de schemas, abuso de fluxos e SSRF, tokens vinculados e OIDC, detecção e testes |
 | 08 OpenAPI e design-first | Anatomia do OpenAPI, JSON Schema e composição, design-first, coleções (filtros, paginação, ordenação), erros com problem+json, versionamento e checklist de lançamento |
-| 09 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda, observabilidade e resiliência |
+| 09 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda, observabilidade e resiliência, a extensão `x-amazon-apigateway-integration` (aws_proxy, aws, http_proxy, mock, VPC link, templates), as demais extensões (authorizer, validators, gateway responses, CORS, import), Lambda proxy, integração direta com SQS e DynamoDB, deployments, canário e domínio, e APIs como código (SAM, CDK, Terraform) |
 | 10 APIs com Kong | Services, routes e plugins, autenticação, rate limiting, produção e observabilidade |
 | 11 Do domínio ao código | Modelagem de domínio, mocks e geração de código, mudanças no contrato com Git, experiência do desenvolvedor |
 | 12 Programa de segurança e ameaças | Programa de segurança, inventário e consumo inseguro, FAPI e open banking, DDoS e denial of wallet |
+| 13 CI/CD com GitHub Actions e Harness | Workflows e segurança, OIDC com a AWS, CI do contrato (Spectral, oasdiff, testes de contrato), pipelines do Harness, estratégias de deploy, verificação e rollback |
+| 14 Política como código com OPA | Rego, OPA na autorização de APIs (PEP, PDP, Envoy, bundles) e políticas no pipeline (Conftest, Terraform, Harness, Gatekeeper) |
 
-A aba Praticar tem, além dos jogos anteriores, aventuras (histórias com ramificações), conserte o código, detetive, termo (estilo Wordle), memória e monte o contrato (escreva um OpenAPI que evolui a cada etapa, em 10 cenários de negócio). A lista de pontos que ainda faltam explorar está em `docs/lacunas-praticar.md`.
+A aba Praticar tem, além dos jogos anteriores, aventuras (histórias com ramificações), conserte o código, detetive, termo (estilo Wordle), memória e monte o contrato (escreva um OpenAPI que evolui a cada etapa, em 13 cenários de negócio, três deles com as extensões do API Gateway). A lista de pontos que ainda faltam explorar está em `docs/lacunas-praticar.md`.
 
 Os módulos 07 e 08 foram revisados com base nos livros *Secure APIs* (José Haro Peralta) e *Designing APIs with Swagger and OpenAPI* (Ponelat e Rosenstock). O texto é original; os livros são a referência para aprofundar.
 
