@@ -224,7 +224,81 @@ export interface Speed {
   questions: Question[];
 }
 
-export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed;
+interface GameBase {
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+}
+
+/** Caça ao bug: clique nas linhas vulneráveis de um trecho de código ou de spec. */
+export interface Bug extends GameBase {
+  kind: "bug";
+  situation: string;
+  language: string;
+  code: string[];
+  /** Índices (base 0) das linhas com problema. */
+  bugs: number[];
+  explain: Record<number, string>;
+}
+
+/** Complete a lacuna: preencha os espaços [[0]], [[1]]... com as peças do banco. */
+export interface Cloze extends GameBase {
+  kind: "cloze";
+  situation: string;
+  language: string;
+  template: string[];
+  answers: string[];
+  /** Peças erradas extras. */
+  distractors: string[];
+  why: string[];
+}
+
+/** Monte a requisição: escolha cada campo e veja o que a API responde. */
+export interface RequestSim extends GameBase {
+  kind: "request";
+  situation: string;
+  goal: string;
+  fields: { label: string; options: string[] }[];
+  correct: number[];
+  /** A primeira regra cujas condições [campo, opção] todas coincidirem define a resposta. */
+  replies: { when: [number, number][]; status: number; text: string }[];
+  fallback: { status: number; text: string };
+  success: { status: number; text: string };
+}
+
+/** Atacante x defensor: em cada rodada, escolha uma defesa que segure o ataque. */
+export interface Duel extends GameBase {
+  kind: "duel";
+  situation: string;
+  hp: number;
+  rounds: { attack: string; options: { label: string; holds: boolean; why: string }[] }[];
+}
+
+/** Monte a arquitetura: ligue componentes e acompanhe as métricas até atingir as metas. */
+export interface Arch extends GameBase {
+  kind: "arch";
+  situation: string;
+  /** "max": o valor deve ficar no máximo na meta. "min": no mínimo na meta. */
+  metrics: { label: string; unit: string; base: number; target: number; dir: "max" | "min" }[];
+  parts: { label: string; hint: string; icon: NodeKind; effects: number[] }[];
+}
+
+/** Debug de log: ache a linha culpada e diga qual é a causa. */
+export interface LogHunt extends GameBase {
+  kind: "log";
+  situation: string;
+  lines: string[];
+  culprit: number;
+  question: string;
+  options: string[];
+  answer: number;
+  why: string;
+}
+
+export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed | Bug | Cloze | RequestSim | Duel | Arch | LogHunt;
 export type PracticeKind = PracticeItem["kind"];
 
 export interface CheatCard {

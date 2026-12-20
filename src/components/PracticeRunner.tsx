@@ -11,6 +11,12 @@ import MatchGame from "./practice/MatchGame";
 import OrderGame from "./practice/OrderGame";
 import SortGame from "./practice/SortGame";
 import SpeedGame from "./practice/SpeedGame";
+import BugHunt from "./practice/BugHunt";
+import ClozeGame from "./practice/ClozeGame";
+import RequestBuilder from "./practice/RequestBuilder";
+import DuelGame from "./practice/DuelGame";
+import ArchBuilder from "./practice/ArchBuilder";
+import LogDebug from "./practice/LogDebug";
 import type { Incident, PracticeItem, Quiz, WeakPoint } from "@/content/types";
 
 function Incidente({ item }: { item: Incident }) {
@@ -224,8 +230,20 @@ export default function PracticeRunner({ item, lessonTitle, lessonSlug }: { item
           <OrderGame item={item} nextHref={nextHref} />
         ) : item.kind === "sort" ? (
           <SortGame item={item} nextHref={nextHref} />
-        ) : (
+        ) : item.kind === "speed" ? (
           <SpeedGame item={item} nextHref={nextHref} />
+        ) : item.kind === "bug" ? (
+          <BugHunt item={item} nextHref={nextHref} />
+        ) : item.kind === "cloze" ? (
+          <ClozeGame item={item} nextHref={nextHref} />
+        ) : item.kind === "request" ? (
+          <RequestBuilder item={item} nextHref={nextHref} />
+        ) : item.kind === "duel" ? (
+          <DuelGame item={item} nextHref={nextHref} />
+        ) : item.kind === "arch" ? (
+          <ArchBuilder item={item} nextHref={nextHref} />
+        ) : (
+          <LogDebug item={item} nextHref={nextHref} />
         )}
       </div>
       <p style={{ marginTop: 22, color: "var(--muted)" }}>

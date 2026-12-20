@@ -75,6 +75,40 @@ for (const p of PRACTICE) {
     if (new Set(p.pairs.map((x) => x.left)).size !== p.pairs.length || new Set(p.pairs.map((x) => x.right)).size !== p.pairs.length) err(`${ctx}: pares repetidos`);
   } else if (p.kind === "order") {
     if (p.steps.length < 4) err(`${ctx}: menos de 4 etapas`);
+  } else if (p.kind === "bug") {
+    p.bugs.forEach((b) => (b >= 0 && b < p.code.length) || err(`${ctx}: linha ${b} inexistente`));
+    p.bugs.forEach((b) => p.explain[b] || err(`${ctx}: sem explicação para a linha ${b + 1}`));
+    if (p.bugs.length < 1 || p.bugs.length > p.code.length / 2) err(`${ctx}: quantidade de bugs estranha`);
+  } else if (p.kind === "cloze") {
+    const slots = p.template.join("\n").match(/\[\[\d+\]\]/g) ?? [];
+    if (slots.length !== p.answers.length) err(`${ctx}: ${slots.length} lacunas no template e ${p.answers.length} respostas`);
+    p.answers.forEach((_, i) => p.template.join("\n").includes(`[[${i}]]`) || err(`${ctx}: lacuna ${i} ausente`));
+    if (p.why.length !== p.answers.length) err(`${ctx}: "why" deve ter uma entrada por lacuna`);
+    const pieces = [...p.answers, ...p.distractors];
+    if (new Set(pieces).size !== pieces.length) err(`${ctx}: peças repetidas`);
+  } else if (p.kind === "request") {
+    if (p.correct.length !== p.fields.length) err(`${ctx}: "correct" deve ter um valor por campo`);
+    p.fields.forEach((f, i) => (p.correct[i] >= 0 && p.correct[i] < f.options.length) || err(`${ctx}: campo ${i} com opção correta inválida`));
+    p.replies.forEach((r) => r.when.forEach(([f, o]) => (p.fields[f] && o >= 0 && o < p.fields[f].options.length) || err(`${ctx}: regra com campo/opção inválido`)));
+    if (p.replies.some((r) => r.when.every(([f, o]) => p.correct[f] === o) && r.when.length === p.fields.length)) err(`${ctx}: uma regra captura a combinação correta`);
+  } else if (p.kind === "duel") {
+    if (p.hp < 2 || p.hp >= p.rounds.length) err(`${ctx}: hp deve ser 2 ou mais e menor que o número de rodadas`);
+    p.rounds.forEach((r, i) => r.options.filter((o) => o.holds).length === 1 || err(`${ctx}: rodada ${i + 1} deve ter exatamente 1 defesa correta`));
+  } else if (p.kind === "arch") {
+    p.parts.forEach((x, i) => x.effects.length === p.metrics.length || err(`${ctx}: componente ${i} com efeitos de tamanho errado`));
+    let ok = false;
+    for (let mask = 0; mask < 1 << p.parts.length && !ok; mask++) {
+      ok = p.metrics.every((m, mi) => {
+        const v = m.base + p.parts.reduce((sum, x, i) => sum + (mask & (1 << i) ? x.effects[mi] : 0), 0);
+        return m.dir === "max" ? v <= m.target : v >= m.target;
+      });
+    }
+    if (!ok) err(`${ctx}: nenhuma combinação atinge as metas`);
+    const none = p.metrics.every((m) => (m.dir === "max" ? m.base <= m.target : m.base >= m.target));
+    if (none) err(`${ctx}: já está dentro das metas sem nenhum componente`);
+  } else if (p.kind === "log") {
+    if (p.culprit < 0 || p.culprit >= p.lines.length) err(`${ctx}: linha culpada inválida`);
+    if (p.answer < 0 || p.answer >= p.options.length) err(`${ctx}: resposta fora do intervalo`);
   } else if (p.kind === "sort") {
     if (p.items.length < 6) err(`${ctx}: menos de 6 itens`);
     const used = new Set(p.items.map((i) => i.bucket));

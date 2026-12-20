@@ -10,6 +10,12 @@ export const metadata: Metadata = { title: "Praticar" };
 const GROUPS: PracticeGroup[] = [
   { kind: "incident", label: "Incidentes", icon: "monitor", title: "Resolva o incidente", text: "Algo está pegando fogo. Escolha uma correção e veja o que ela faz com o sistema." },
   { kind: "weak", label: "Ponto fraco", icon: "shield", title: "Ache o ponto fraco", text: "O diagrama é a pergunta: clique nas partes que cedem primeiro." },
+  { kind: "bug", label: "Caça ao bug", icon: "bot", title: "Caça ao bug", text: "Leia o trecho de código ou de spec e clique nas linhas vulneráveis." },
+  { kind: "duel", label: "Atacante x defensor", icon: "attacker", title: "Atacante x defensor", text: "Um ataque por rodada. Escolha a defesa que segura, ou a API perde integridade." },
+  { kind: "request", label: "Requisição", icon: "client", title: "Monte a requisição", text: "Escolha método, headers e token e veja o que a API responde." },
+  { kind: "cloze", label: "Lacunas", icon: "doc", title: "Complete a lacuna", text: "Preencha os buracos de um comando, header ou spec com as peças certas." },
+  { kind: "arch", label: "Arquitetura", icon: "gateway", title: "Monte a arquitetura", text: "Ligue componentes e acompanhe as métricas até bater as metas." },
+  { kind: "log", label: "Debug de log", icon: "monitor", title: "Debug de log", text: "Ache a linha culpada no log e diga qual é a causa." },
   { kind: "speed", label: "Relâmpago", icon: "cache", title: "Rodada relâmpago", text: "Perguntas com cronômetro. Rapidez e combos rendem pontos extras." },
   { kind: "order", label: "Ordenar", icon: "queue", title: "Coloque na ordem", text: "Monte fluxos e procedimentos na sequência correta." },
   { kind: "sort", label: "Triagem", icon: "lb", title: "Triagem", text: "Uma carta por vez: decida em qual categoria ela entra." },
