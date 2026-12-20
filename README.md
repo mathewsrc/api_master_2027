@@ -1,6 +1,6 @@
 # API Master
 
-Curso interativo em português sobre **APIs, segurança, confiabilidade, governança, APIs na AWS e APIs com Kong**. Cada lição é um diagrama animado que você percorre passo a passo. Há exercícios (incidentes, ponto fraco, verificações rápidas e dinâmicas gamificadas: cartas, pareamento, ordenar, triagem e rodada relâmpago, com XP, níveis, sequência diária, desafio do dia e conquistas), cheatsheets e busca (`Ctrl K`). O progresso fica salvo no navegador.
+Curso interativo em português sobre **APIs, segurança, confiabilidade, governança, APIs na AWS e APIs com Kong**. Cada lição é um diagrama animado que você percorre passo a passo. Há exercícios (incidentes, ponto fraco, verificações rápidas e dinâmicas gamificadas: cartas, pareamento, ordenar, triagem, rodada relâmpago, caça ao bug, lacunas, monte a requisição, atacante x defensor, monte a arquitetura e debug de log, com XP, níveis, sequência diária, desafio do dia e conquistas), cheatsheets e busca (`Ctrl K`). O progresso fica salvo no navegador.
 
 Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiting, OAuth, JWT, token, endpoint, gateway, retry, timeout, cache.
 
@@ -50,6 +50,7 @@ src/
     lessons/*.ts          uma lição por arquivo
     practice.ts           exercícios clássicos
     practice-games.ts     exercícios gamificados (cards, match, order, sort, speed)
+    practice-games2.ts    mais dinâmicas (bug, cloze, request, duel, arch, log)
     cheatsheets.ts        folhas de consulta
     types.ts              modelo de dados
   lib/                    progresso (localStorage) e resolução de cena

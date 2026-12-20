@@ -1,5 +1,6 @@
 import type { PracticeItem } from "./types";
 import { GAME_PRACTICE } from "./practice-games";
+import { GAME_PRACTICE_2 } from "./practice-games2";
 
 const BASE_PRACTICE: PracticeItem[] = [
   /* ---------- Incidentes ---------- */
@@ -748,4 +749,4 @@ const BASE_PRACTICE: PracticeItem[] = [
   },
 ];
 
-export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE];
+export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE, ...GAME_PRACTICE_2];
