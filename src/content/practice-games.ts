@@ -1,0 +1,225 @@
+import type { PracticeItem } from "./types";
+
+/** Exercícios gamificados: cartas, pareamento, ordenação, triagem e rodada relâmpago. */
+export const GAME_PRACTICE: PracticeItem[] = [
+  /* ---------- Cartas ---------- */
+  {
+    kind: "cards", id: "cartas-http", title: "Baralho: status HTTP", blurb: "Vire a carta, lembre o significado e marque o que já sabe.",
+    lesson: "rest-e-contratos", level: "Iniciante", minutes: 4,
+    cards: [
+      { front: "200 OK", back: "A requisição deu certo e a resposta traz o resultado (corpo)." },
+      { front: "201 Created", back: "Um recurso foi criado. Devolva o header Location com o endereço dele." },
+      { front: "204 No Content", back: "Deu certo, mas não há corpo para devolver. Comum em DELETE." },
+      { front: "400 Bad Request", back: "A requisição está malformada ou inválida. O cliente precisa corrigir." },
+      { front: "401 Unauthorized", back: "Falta autenticação, ou ela é inválida. Na prática: “quem é você?”." },
+      { front: "403 Forbidden", back: "Você está autenticado, mas não tem permissão. “Sei quem é, mas não pode.”" },
+      { front: "404 Not Found", back: "O recurso não existe (ou você não pode saber que existe)." },
+      { front: "409 Conflict", back: "A requisição conflita com o estado atual, como uma versão desatualizada." },
+      { front: "422 Unprocessable Content", back: "A sintaxe está certa, mas as regras de validação falharam." },
+      { front: "429 Too Many Requests", back: "Rate limiting. Use o header Retry-After para dizer quando tentar de novo." },
+      { front: "503 Service Unavailable", back: "O serviço está indisponível ou sobrecarregado. Em geral, vale tentar de novo depois." },
+    ],
+  },
+  {
+    kind: "cards", id: "cartas-seguranca", title: "Baralho: vocabulário de segurança", blurb: "Siglas e ataques que aparecem em toda conversa sobre segurança de APIs.",
+    lesson: "owasp-api-top-10", level: "Intermediário", minutes: 5,
+    cards: [
+      { front: "BOLA", back: "Broken Object Level Authorization: acessar o objeto de outra pessoa trocando o id." },
+      { front: "BOPLA", back: "Broken Object Property Level Authorization: ler ou alterar propriedades que o usuário não deveria." },
+      { front: "BFLA", back: "Broken Function Level Authorization: chamar uma função administrativa sendo usuário comum." },
+      { front: "SSRF", back: "Server-Side Request Forgery: fazer o servidor chamar um endereço escolhido pelo atacante." },
+      { front: "PKCE", back: "Proof Key for Code Exchange: protege o fluxo authorization code contra roubo do código." },
+      { front: "mTLS", back: "TLS mútuo: cliente e servidor se autenticam com certificados." },
+      { front: "DPoP", back: "Prova de posse: o token só funciona com a chave privada do cliente que o pediu." },
+      { front: "JWT", back: "JSON Web Token: token assinado com claims. Valide assinatura, emissor, audiência e expiração." },
+      { front: "Mass assignment", back: "Gravar no objeto todos os campos recebidos, inclusive os que o cliente não deveria definir." },
+      { front: "Menor privilégio", back: "Dar a cada identidade só as permissões de que ela precisa, e só pelo tempo necessário." },
+    ],
+  },
+  {
+    kind: "cards", id: "cartas-aws-kong", title: "Baralho: AWS e Kong", blurb: "O vocabulário dos módulos de AWS e Kong em um só baralho.",
+    lesson: "kong-conceitos", level: "Intermediário", minutes: 4,
+    cards: [
+      { front: "Kong: Service", back: "Representa o upstream, a API de backend que o Kong vai chamar." },
+      { front: "Kong: Route", back: "Regra que casa requisições (caminho, host, método) e as envia a um Service." },
+      { front: "Kong: Plugin", back: "Comportamento acoplado a Service, Route ou Consumer, como autenticação e rate limiting." },
+      { front: "Kong: Consumer", back: "Quem chama a API. É a ele que se associam credenciais e limites." },
+      { front: "Kong: Upstream", back: "Conjunto de alvos com balanceamento e health checks na frente do backend." },
+      { front: "API Gateway da AWS", back: "Serviço gerenciado que expõe APIs, com autorização, limites e integração com o backend." },
+      { front: "Usage plan", back: "Associa chaves de API a limites de taxa e cota no API Gateway." },
+      { front: "Lambda authorizer", back: "Função que decide se a chamada é permitida antes de chegar ao backend." },
+      { front: "AWS WAF", back: "Firewall de aplicação web: filtra requisições maliciosas na borda." },
+      { front: "CloudFront", back: "CDN da AWS: cache e proteção na borda, perto do usuário." },
+    ],
+  },
+
+  /* ---------- Pareamento ---------- */
+  {
+    kind: "match", id: "par-kong-plugins", title: "Pareamento: plugins do Kong", blurb: "Ligue cada plugin ao que ele faz.",
+    lesson: "kong-autenticacao", level: "Intermediário", minutes: 3,
+    pairs: [
+      { left: "key-auth", right: "Exige uma chave de API" },
+      { left: "jwt", right: "Valida tokens JWT assinados" },
+      { left: "rate-limiting", right: "Limita requisições por janela de tempo" },
+      { left: "cors", right: "Controla origens de navegador permitidas" },
+      { left: "request-transformer", right: "Altera headers e corpo antes do backend" },
+      { left: "prometheus", right: "Expõe métricas para monitoramento" },
+    ],
+  },
+  {
+    kind: "match", id: "par-owasp", title: "Pareamento: risco e exemplo", blurb: "Associe cada risco da OWASP API ao cenário que o ilustra.",
+    lesson: "owasp-api-top-10", level: "Intermediário", minutes: 4,
+    pairs: [
+      { left: "BOLA", right: "GET /pedidos/123 devolve o pedido de outro cliente" },
+      { left: "BOPLA", right: "A resposta traz o campo “salario” que o usuário não pode ver" },
+      { left: "BFLA", right: "Um usuário comum chama DELETE /admin/usuarios/9" },
+      { left: "SSRF", right: "O servidor busca uma URL de imagem e acessa a rede interna" },
+      { left: "Consumo irrestrito", right: "Sem limite, uma exportação gigante derruba o serviço" },
+      { left: "Autenticação quebrada", right: "O token nunca expira e não há proteção contra força bruta" },
+    ],
+  },
+  {
+    kind: "match", id: "par-aws", title: "Pareamento: serviços da AWS", blurb: "Qual serviço resolve qual problema?",
+    lesson: "aws-mapa-de-apis", level: "Iniciante", minutes: 3,
+    pairs: [
+      { left: "API Gateway", right: "Porta de entrada gerenciada para APIs" },
+      { left: "Lambda", right: "Executa código sem gerenciar servidores" },
+      { left: "Cognito", right: "Cadastro, login e emissão de tokens de usuários" },
+      { left: "WAF", right: "Bloqueia tráfego malicioso na borda" },
+      { left: "SQS", right: "Fila para desacoplar produtor e consumidor" },
+      { left: "CloudWatch", right: "Logs, métricas e alarmes" },
+    ],
+  },
+
+  /* ---------- Ordenar ---------- */
+  {
+    kind: "order", id: "ordem-oauth-pkce", title: "Monte o fluxo OAuth 2.0 com PKCE", blurb: "Coloque as etapas do authorization code com PKCE na ordem.",
+    lesson: "oauth2-pkce", level: "Intermediário", minutes: 4,
+    situation: "Um app de celular precisa chamar a API em nome do usuário, sem guardar segredo no aparelho.",
+    steps: [
+      { text: "O app gera o code_verifier e calcula o code_challenge", why: "O verifier fica só com o app. O challenge (um hash) é o que vai pela rede." },
+      { text: "O app redireciona o usuário ao servidor de autorização com o challenge", why: "O servidor guarda o challenge para comparar mais tarde." },
+      { text: "O usuário se autentica e concede o consentimento", why: "Quem decide o acesso é o usuário, no servidor de autorização." },
+      { text: "O servidor devolve um authorization code ao app", why: "O código é de uso único e curto. Sozinho, não vale nada." },
+      { text: "O app troca o code, enviando o code_verifier", why: "O servidor confere se o verifier gera o challenge guardado." },
+      { text: "O servidor emite o access token", why: "Só quem tem o verifier consegue o token, então roubar o código não adianta." },
+    ],
+  },
+  {
+    kind: "order", id: "ordem-design-first", title: "Monte o fluxo design-first", blurb: "Do contrato ao código: qual é a ordem certa?",
+    lesson: "design-first", level: "Intermediário", minutes: 3,
+    situation: "Sua equipe vai criar uma API nova e quer que o contrato venha antes do código.",
+    steps: [
+      { text: "Levantar os casos de uso com quem vai consumir a API", why: "O contrato nasce das necessidades de quem usa, não da tabela do banco." },
+      { text: "Escrever o contrato OpenAPI", why: "O documento vira o ponto de acordo entre as equipes." },
+      { text: "Revisar o contrato com consumidores e segurança", why: "Mudar uma linha de YAML é barato. Mudar uma API em produção, não." },
+      { text: "Gerar mocks e stubs a partir do contrato", why: "Quem consome pode começar a integrar antes de o backend existir." },
+      { text: "Implementar o backend seguindo o contrato", why: "O código passa a ter um alvo claro e verificável." },
+      { text: "Validar a implementação contra o contrato no CI", why: "Testes de contrato impedem que o código se afaste da especificação." },
+    ],
+  },
+  {
+    kind: "order", id: "ordem-vazamento", title: "Resposta a um vazamento de chave", blurb: "Uma chave de API foi parar no GitHub. O que fazer, e em que ordem?",
+    lesson: "deteccao-e-testes-de-seguranca", level: "Avançado", minutes: 4,
+    situation: "O scanner de segredos avisa: uma chave de produção está em um repositório público.",
+    steps: [
+      { text: "Revogar a chave imediatamente", why: "Apagar o commit não basta: assuma que alguém já copiou a chave." },
+      { text: "Emitir uma nova chave e distribuí-la com segurança", why: "Os serviços legítimos precisam continuar funcionando." },
+      { text: "Analisar os logs de uso da chave comprometida", why: "É assim que você descobre se houve uso indevido e o que foi acessado." },
+      { text: "Remover o segredo do repositório e do histórico", why: "Evita que novas cópias circulem. Só faz sentido depois de revogar." },
+      { text: "Avisar os envolvidos se houve acesso indevido", why: "Pode haver obrigação legal, como a LGPD, e os clientes precisam saber." },
+      { text: "Corrigir a causa: scanner no CI e cofre de segredos", why: "Sem isso, o mesmo erro volta a acontecer." },
+    ],
+  },
+
+  /* ---------- Triagem ---------- */
+  {
+    kind: "sort", id: "triagem-compatibilidade", title: "Triagem: muda o contrato?", blurb: "Para cada mudança, decida se ela quebra clientes existentes ou não.",
+    lesson: "versionamento-e-checklist", level: "Intermediário", minutes: 4,
+    situation: "Sua API já está em produção com clientes ativos. Classifique cada mudança.",
+    buckets: ["Compatível", "Quebra clientes"],
+    items: [
+      { text: "Adicionar um campo opcional na resposta", bucket: 0, why: "Clientes bem escritos ignoram campos que não conhecem." },
+      { text: "Remover um campo da resposta", bucket: 1, why: "Quem dependia do campo vai quebrar." },
+      { text: "Tornar obrigatório um parâmetro que era opcional", bucket: 1, why: "Requisições antigas, sem o parâmetro, passam a falhar." },
+      { text: "Adicionar um novo endpoint", bucket: 0, why: "Ninguém o usa ainda, então nada existente muda." },
+      { text: "Mudar o tipo de “id” de número para texto", bucket: 1, why: "A conversão de tipo quebra o código que lê o valor." },
+      { text: "Adicionar um parâmetro de consulta opcional", bucket: 0, why: "Quem não o envia continua recebendo o mesmo comportamento." },
+      { text: "Renomear um campo sem manter o antigo", bucket: 1, why: "É o mesmo que remover o campo antigo." },
+      { text: "Relaxar uma validação (aceitar mais valores)", bucket: 0, why: "Tudo o que já era aceito continua sendo aceito." },
+    ],
+  },
+  {
+    kind: "sort", id: "triagem-401-403-404", title: "Triagem: qual status devolver?", blurb: "Escolha entre 401, 403 e 404 para cada situação.",
+    lesson: "erros-problem-json", level: "Iniciante", minutes: 4,
+    situation: "Decida qual status HTTP a API deve responder em cada caso.",
+    buckets: ["401", "403", "404"],
+    items: [
+      { text: "A requisição chegou sem token", bucket: 0, why: "Falta autenticação: o cliente precisa se identificar." },
+      { text: "O token expirou", bucket: 0, why: "A credencial não vale mais, então a autenticação falhou." },
+      { text: "Usuário comum tenta acessar /admin", bucket: 1, why: "Autenticado, mas sem permissão para a função." },
+      { text: "GET /produtos/999999, que não existe", bucket: 2, why: "O recurso não existe." },
+      { text: "Pedir o pedido de outro cliente, sem revelar que ele existe", bucket: 2, why: "Devolver 404 evita confirmar a existência do recurso. É uma escolha comum contra enumeração." },
+      { text: "Chave de API com formato inválido", bucket: 0, why: "A credencial é inválida, então a autenticação falha." },
+      { text: "O token vale, mas lhe falta o escopo “pagamentos:escrever”", bucket: 1, why: "O cliente é conhecido e não tem a permissão exigida." },
+    ],
+  },
+  {
+    kind: "sort", id: "triagem-bola-bopla-bfla", title: "Triagem: BOLA, BOPLA ou BFLA?", blurb: "Classifique cada falha de autorização pelo nível em que ela ocorre.",
+    lesson: "bopla-e-bfla", level: "Avançado", minutes: 5,
+    situation: "Cada cenário é uma falha de autorização. Em qual nível ela acontece?",
+    buckets: ["BOLA (objeto)", "BOPLA (propriedade)", "BFLA (função)"],
+    items: [
+      { text: "GET /contas/42 devolve a conta de outro usuário", bucket: 0, why: "O objeto é de outra pessoa e a API não verificou o dono." },
+      { text: "PATCH /perfil aceita {\"role\":\"admin\"} e o usuário vira administrador", bucket: 1, why: "Uma propriedade sensível foi alterada sem permissão (mass assignment)." },
+      { text: "Um usuário comum chama POST /admin/relatorios", bucket: 2, why: "A função administrativa não checa o papel de quem chama." },
+      { text: "A resposta de GET /usuarios/me inclui o hash da senha", bucket: 1, why: "É exposição excessiva de propriedades de um objeto que o usuário podia ver." },
+      { text: "DELETE /pedidos/77 apaga o pedido de outra loja", bucket: 0, why: "Falta a verificação de propriedade do objeto 77." },
+      { text: "Um cliente usa PUT /produtos/5/preco, só para gerentes", bucket: 2, why: "A ação exige um papel que o chamador não tem." },
+    ],
+  },
+
+  /* ---------- Rodadas relâmpago ---------- */
+  {
+    kind: "speed", id: "relampago-http", title: "Relâmpago: HTTP e REST", blurb: "Oito perguntas, 15 segundos para cada uma.",
+    lesson: "rest-e-contratos", level: "Iniciante", minutes: 3, secondsPerQuestion: 15,
+    questions: [
+      { q: "Qual método HTTP é idempotente e costuma substituir um recurso inteiro?", options: ["POST", "PUT", "PATCH", "CONNECT"], answer: 1, why: "PUT repetido deixa o recurso no mesmo estado." },
+      { q: "Qual status indica que um recurso foi criado?", options: ["200", "202", "201", "204"], answer: 2, why: "201 Created, de preferência com o header Location." },
+      { q: "Qual status significa “muitas requisições”?", options: ["408", "429", "503", "413"], answer: 1, why: "429 Too Many Requests, geralmente com Retry-After." },
+      { q: "Qual método NÃO deve ter efeitos colaterais?", options: ["GET", "POST", "DELETE", "PUT"], answer: 0, why: "GET é seguro: só lê." },
+      { q: "Qual header controla por quanto tempo uma resposta pode ser guardada em cache?", options: ["Accept", "Cache-Control", "Authorization", "Host"], answer: 1, why: "Cache-Control define as regras de cache." },
+      { q: "Qual status indica que o cliente está autenticado, mas sem permissão?", options: ["401", "403", "404", "400"], answer: 1, why: "403 Forbidden." },
+      { q: "O que é uma operação idempotente?", options: ["Que nunca falha", "Que repetida tem o mesmo efeito de uma só vez", "Que não precisa de autenticação", "Que sempre usa cache"], answer: 1, why: "Repetir a chamada não muda o resultado final." },
+      { q: "Qual formato padroniza respostas de erro em APIs HTTP?", options: ["application/problem+json", "text/plain", "application/xml", "multipart/form-data"], answer: 0, why: "Problem Details (RFC 9457) define type, title, status e detail." },
+    ],
+  },
+  {
+    kind: "speed", id: "relampago-seguranca", title: "Relâmpago: segurança", blurb: "Oito perguntas de segurança, 20 segundos cada.",
+    lesson: "zero-trust-e-validacao", level: "Intermediário", minutes: 4, secondsPerQuestion: 20,
+    questions: [
+      { q: "O que o PKCE protege?", options: ["O código de autorização contra interceptação", "O banco de dados contra SQL injection", "O token contra expiração", "O DNS contra falsificação"], answer: 0, why: "Sem o code_verifier, o código interceptado é inútil." },
+      { q: "Qual é a primeira defesa contra BOLA?", options: ["Esconder os ids", "Verificar, a cada requisição, se o objeto pertence ao usuário", "Usar HTTPS", "Aumentar o rate limit"], answer: 1, why: "Ids imprevisíveis ajudam, mas a verificação de autorização é o que resolve." },
+      { q: "Ao validar um JWT, o que NÃO pode faltar?", options: ["Assinatura, emissor, audiência e expiração", "Só o tamanho", "Só a expiração", "Só o formato Base64"], answer: 0, why: "Todas as verificações juntas garantem que o token é legítimo e é para você." },
+      { q: "O que é SSRF?", options: ["Roubo de sessão no navegador", "O servidor chamar uma URL escolhida pelo atacante", "Falha de TLS", "Injeção de SQL"], answer: 1, why: "O servidor vira um intermediário para alcançar a rede interna." },
+      { q: "Qual abordagem aplica o menor privilégio a um token?", options: ["Escopos estreitos e vida curta", "Um token único para tudo", "Sem expiração", "Compartilhar o token entre serviços"], answer: 0, why: "Menos permissão e menos tempo reduzem o estrago se o token vazar." },
+      { q: "O que o mTLS acrescenta ao TLS comum?", options: ["Compressão", "Autenticação do cliente por certificado", "Cache", "Rate limiting"], answer: 1, why: "Os dois lados provam sua identidade." },
+      { q: "Mass assignment acontece quando…", options: ["a API grava todos os campos recebidos no objeto", "o servidor reinicia", "o cache expira", "o token é revogado"], answer: 0, why: "O cliente consegue definir campos que não deveria, como role." },
+      { q: "Qual é a melhor resposta a um segredo vazado?", options: ["Apagar o commit e seguir em frente", "Revogar e rotacionar o segredo", "Esperar para ver se alguém usa", "Trocar só o nome da variável"], answer: 1, why: "Assuma que o segredo foi copiado: revogue primeiro." },
+    ],
+  },
+  {
+    kind: "speed", id: "relampago-aws-kong", title: "Relâmpago: AWS e Kong", blurb: "Oito perguntas sobre os módulos de AWS e Kong.",
+    lesson: "kong-rate-limiting", level: "Intermediário", minutes: 4, secondsPerQuestion: 20,
+    questions: [
+      { q: "No Kong, o que liga uma requisição a um backend?", options: ["Uma Route que aponta para um Service", "Um Consumer", "Um Plugin de log", "Um certificado"], answer: 0, why: "A Route casa a requisição e a envia ao Service." },
+      { q: "Onde um plugin do Kong pode ser aplicado?", options: ["Só no gateway inteiro", "Global, em Service, Route ou Consumer", "Só em Consumer", "Só em Upstream"], answer: 1, why: "O escopo mais específico costuma ter prioridade." },
+      { q: "Qual recurso do API Gateway da AWS limita chamadas por chave?", options: ["Usage plan", "Security group", "VPC", "Route 53"], answer: 0, why: "O usage plan associa chaves a limites e cotas." },
+      { q: "Para que serve um Lambda authorizer?", options: ["Decidir se a chamada é permitida antes do backend", "Armazenar arquivos", "Gerar certificados", "Balancear carga"], answer: 0, why: "A função devolve uma política de permitir ou negar." },
+      { q: "Qual serviço da AWS é uma fila gerenciada?", options: ["SNS", "SQS", "S3", "RDS"], answer: 1, why: "SQS desacopla produtor e consumidor." },
+      { q: "O que o plugin rate-limiting do Kong devolve ao passar do limite?", options: ["200", "301", "429", "500"], answer: 2, why: "429 Too Many Requests." },
+      { q: "Qual é o benefício de colocar um gateway na frente das APIs?", options: ["Política comum (autenticação, limites, logs) em um só lugar", "Eliminar a necessidade de testes", "Dispensar o HTTPS", "Evitar versionamento"], answer: 0, why: "Preocupações transversais saem do código de cada serviço." },
+      { q: "Qual serviço da AWS faz cache e proteção na borda?", options: ["CloudFront", "DynamoDB", "Glue", "EBS"], answer: 0, why: "CloudFront é a CDN da AWS." },
+    ],
+  },
+];

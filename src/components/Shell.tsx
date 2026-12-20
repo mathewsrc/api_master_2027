@@ -5,7 +5,8 @@ import Link from "next/link";
 import { cssVars } from "@/lib/css";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useProgress, resetProgress } from "@/lib/progress";
+import { useProgress, resetProgress, markBadgesSeen } from "@/lib/progress";
+import { BADGES, earnedBadges, levelInfo } from "@/lib/game";
 import SearchDialog from "./SearchDialog";
 import type { NavModule, SearchEntry } from "@/content/nav";
 
@@ -18,6 +19,9 @@ export default function Shell({ nav, search, children }: { nav: NavModule[]; sea
   const contentRef = useRef<HTMLElement>(null);
 
   const total = nav.reduce((n, m) => n + m.lessons.length, 0);
+  const lv = levelInfo(progress.game.xp);
+  const newBadges = earnedBadges(progress).filter((b) => !progress.game.seenBadges.includes(b));
+  const toast = newBadges.length ? BADGES.find((b) => b.id === newBadges[0]) : null;
   const done = Object.values(progress.lessons).filter((l) => l.done).length;
 
   // Abre o módulo da lição atual.
@@ -78,6 +82,9 @@ export default function Shell({ nav, search, children }: { nav: NavModule[]; sea
           ))}
         </nav>
         <div className="top-actions">
+          <Link href="/praticar" className="xp-chip" title={`${lv.title} · ${progress.game.xp} XP`}>
+            Nv {lv.level} · {progress.game.xp} XP
+          </Link>
           <button className="icon-btn" type="button" onClick={() => setSearching(true)}>
             Buscar <kbd>Ctrl K</kbd>
           </button>
@@ -86,6 +93,18 @@ export default function Shell({ nav, search, children }: { nav: NavModule[]; sea
           </button>
         </div>
       </header>
+      {toast ? (
+        <div className="toast" role="status">
+          <Glyph kind={toast.icon} size={28} animated />
+          <div>
+            <b>Conquista: {toast.title}</b>
+            <span>{toast.text}</span>
+          </div>
+          <button type="button" className="btn" onClick={markBadgesSeen}>
+            Ok
+          </button>
+        </div>
+      ) : null}
       <div className="mobile-tabs">
         {tabs.map((t) => (
           <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined}>

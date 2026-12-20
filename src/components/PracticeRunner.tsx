@@ -3,11 +3,20 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import Scene from "./Scene";
-import { markPractice } from "@/lib/progress";
+import { markPractice, type AwardResult } from "@/lib/progress";
+import { PRACTICE } from "@/content/practice";
+import { AwardNote } from "./practice/Celebration";
+import Flashcards from "./practice/Flashcards";
+import MatchGame from "./practice/MatchGame";
+import OrderGame from "./practice/OrderGame";
+import SortGame from "./practice/SortGame";
+import SpeedGame from "./practice/SpeedGame";
 import type { Incident, PracticeItem, Quiz, WeakPoint } from "@/content/types";
 
 function Incidente({ item }: { item: Incident }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const [wrongTries, setWrongTries] = useState(0);
+  const [award, setAward] = useState<AwardResult | null>(null);
   const opt = picked === null ? null : item.options[picked];
   const metrics = opt?.metrics ?? item.metrics;
   const tone = opt ? (opt.verdict === "good" ? "ok" : opt.verdict === "ok" ? "warn" : "bad") : null;
@@ -20,7 +29,8 @@ function Incidente({ item }: { item: Incident }) {
 
   const choose = (i: number) => {
     setPicked(i);
-    if (item.options[i].verdict === "good") markPractice(item.id);
+    if (item.options[i].verdict === "good") setAward(markPractice(item.id, undefined, undefined, Math.max(15, 30 - 7 * wrongTries), wrongTries === 0));
+    else setWrongTries((t) => t + 1);
   };
 
   return (
@@ -51,6 +61,7 @@ function Incidente({ item }: { item: Incident }) {
             {opt.outcome}
           </div>
         ) : null}
+        {award ? <AwardNote award={award} /> : null}
         {opt && opt.verdict !== "good" ? (
           <button className="btn" type="button" onClick={() => setPicked(null)}>
             Tentar outra opção
@@ -64,6 +75,8 @@ function Incidente({ item }: { item: Incident }) {
 function PontoFraco({ item }: { item: WeakPoint }) {
   const [sel, setSel] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
+  const [tries, setTries] = useState(0);
+  const [award, setAward] = useState<AwardResult | null>(null);
 
   const marked = useMemo(() => {
     if (!checked) return undefined;
@@ -84,7 +97,8 @@ function PontoFraco({ item }: { item: WeakPoint }) {
   };
   const check = () => {
     setChecked(true);
-    if (wrong === 0 && missed === 0) markPractice(item.id, hit, item.answers.length);
+    setTries(tries + 1);
+    if (wrong === 0 && missed === 0) setAward(markPractice(item.id, hit, item.answers.length, Math.max(12, 30 - 6 * tries), tries === 0));
   };
 
   return (
@@ -105,6 +119,7 @@ function PontoFraco({ item }: { item: WeakPoint }) {
             onClick={() => {
               setSel([]);
               setChecked(false);
+              setAward(null);
             }}
           >
             Recomeçar
@@ -116,6 +131,7 @@ function PontoFraco({ item }: { item: WeakPoint }) {
               <b>{perfect ? "Acertou tudo" : "Quase"}</b>
               {perfect ? "Você achou todos os pontos fracos." : `Acertos: ${hit}. Marcações erradas: ${wrong}. Faltaram: ${missed}.`}
             </div>
+            {award ? <AwardNote award={award} /> : null}
             {Object.entries(item.explain).map(([id, why]) => (
               <p key={id} style={{ fontSize: 14.5 }}>
                 <b>{item.nodes.find((n) => n.id === id)?.label}.</b> {why}
@@ -130,6 +146,7 @@ function PontoFraco({ item }: { item: WeakPoint }) {
 
 function Questionario({ item }: { item: Quiz }) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [award, setAward] = useState<AwardResult | null>(null);
   const total = item.questions.length;
   const finished = Object.keys(answers).length === total;
   const score = Object.entries(answers).filter(([i, a]) => item.questions[+i].answer === a).length;
@@ -140,7 +157,7 @@ function Questionario({ item }: { item: Quiz }) {
     setAnswers(next);
     if (Object.keys(next).length === total) {
       const s = Object.entries(next).filter(([i, a]) => item.questions[+i].answer === a).length;
-      markPractice(item.id, s, total);
+      setAward(markPractice(item.id, s, total, s * 6 + (s === total ? 10 : 0), s === total));
     }
   };
 
@@ -175,6 +192,7 @@ function Questionario({ item }: { item: Quiz }) {
             Você acertou {score} de {total}.
           </b>{" "}
           <Link href="/praticar">Voltar aos exercícios</Link>
+          {award ? <AwardNote award={award} /> : null}
         </div>
       ) : null}
     </div>
@@ -182,6 +200,8 @@ function Questionario({ item }: { item: Quiz }) {
 }
 
 export default function PracticeRunner({ item, lessonTitle, lessonSlug }: { item: PracticeItem; lessonTitle: string; lessonSlug: string }) {
+  const idx = PRACTICE.findIndex((p) => p.id === item.id);
+  const nextHref = idx >= 0 && idx + 1 < PRACTICE.length ? `/praticar/${PRACTICE[idx + 1].id}` : null;
   return (
     <div className="page">
       <div className="crumb">
@@ -190,7 +210,23 @@ export default function PracticeRunner({ item, lessonTitle, lessonSlug }: { item
       <h1>{item.title}</h1>
       <p className="lede">{item.blurb}</p>
       <div style={{ marginTop: 18 }}>
-        {item.kind === "incident" ? <Incidente item={item} /> : item.kind === "weak" ? <PontoFraco item={item} /> : <Questionario item={item} />}
+        {item.kind === "incident" ? (
+          <Incidente item={item} />
+        ) : item.kind === "weak" ? (
+          <PontoFraco item={item} />
+        ) : item.kind === "quiz" ? (
+          <Questionario item={item} />
+        ) : item.kind === "cards" ? (
+          <Flashcards item={item} nextHref={nextHref} />
+        ) : item.kind === "match" ? (
+          <MatchGame item={item} nextHref={nextHref} />
+        ) : item.kind === "order" ? (
+          <OrderGame item={item} nextHref={nextHref} />
+        ) : item.kind === "sort" ? (
+          <SortGame item={item} nextHref={nextHref} />
+        ) : (
+          <SpeedGame item={item} nextHref={nextHref} />
+        )}
       </div>
       <p style={{ marginTop: 22, color: "var(--muted)" }}>
         Quer rever a teoria? <Link href={`/aprender/${lessonSlug}`}>Abrir a lição “{lessonTitle}”</Link>.
