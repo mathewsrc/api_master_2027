@@ -160,7 +160,72 @@ export interface Quiz {
   questions: Question[];
 }
 
-export type PracticeItem = Incident | WeakPoint | Quiz;
+/** Cartas de memorização: vire, diga se sabia, repita as que faltam. */
+export interface Flashcards {
+  kind: "cards";
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+  cards: { front: string; back: string }[];
+}
+
+/** Pareamento: ligue cada termo à sua definição. */
+export interface Match {
+  kind: "match";
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+  pairs: { left: string; right: string }[];
+}
+
+/** Ordenar: monte a sequência correta (o array `steps` já está na ordem certa). */
+export interface Order {
+  kind: "order";
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+  situation: string;
+  steps: { text: string; why: string }[];
+}
+
+/** Triagem: uma carta por vez, escolha a caixa certa. */
+export interface Sort {
+  kind: "sort";
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+  situation: string;
+  buckets: string[];
+  items: { text: string; bucket: number; why: string }[];
+}
+
+/** Rodada relâmpago: perguntas com tempo, combo e pontos por rapidez. */
+export interface Speed {
+  kind: "speed";
+  id: string;
+  title: string;
+  blurb: string;
+  lesson: string;
+  level: Lesson["level"];
+  minutes: number;
+  secondsPerQuestion: number;
+  questions: Question[];
+}
+
+export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed;
+export type PracticeKind = PracticeItem["kind"];
 
 export interface CheatCard {
   id: string;

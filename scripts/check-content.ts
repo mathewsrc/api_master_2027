@@ -61,12 +61,25 @@ for (const p of PRACTICE) {
     p.answers.forEach((a) => ids.has(a) || err(`${ctx}: resposta "${a}" inexistente`));
     Object.keys(p.explain).forEach((k) => ids.has(k) || err(`${ctx}: explicação para nó inexistente "${k}"`));
     p.flows.forEach((fl) => ids.has(fl.from) && ids.has(fl.to) || err(`${ctx}: fluxo inválido`));
-  } else {
+  } else if (p.kind === "quiz" || p.kind === "speed") {
     p.questions.forEach((q, i) => {
       if (q.answer < 0 || q.answer >= q.options.length) err(`${ctx}: pergunta ${i + 1} com resposta fora do intervalo`);
     });
     const dist = p.questions.map((q) => q.answer);
     if (new Set(dist).size === 1) err(`${ctx}: todas as respostas na mesma posição`);
+    if (p.kind === "speed" && (p.questions.length < 6 || p.secondsPerQuestion < 8)) err(`${ctx}: rodada precisa de 6+ perguntas e 8s+ por pergunta`);
+  } else if (p.kind === "cards") {
+    if (p.cards.length < 6) err(`${ctx}: baralho com menos de 6 cartas`);
+  } else if (p.kind === "match") {
+    if (p.pairs.length < 4) err(`${ctx}: menos de 4 pares`);
+    if (new Set(p.pairs.map((x) => x.left)).size !== p.pairs.length || new Set(p.pairs.map((x) => x.right)).size !== p.pairs.length) err(`${ctx}: pares repetidos`);
+  } else if (p.kind === "order") {
+    if (p.steps.length < 4) err(`${ctx}: menos de 4 etapas`);
+  } else if (p.kind === "sort") {
+    if (p.items.length < 6) err(`${ctx}: menos de 6 itens`);
+    const used = new Set(p.items.map((i) => i.bucket));
+    p.items.forEach((i) => (i.bucket >= 0 && i.bucket < p.buckets.length) || err(`${ctx}: categoria inválida`));
+    p.buckets.forEach((_, b) => used.has(b) || err(`${ctx}: categoria ${b + 1} sem itens`));
   }
 }
 

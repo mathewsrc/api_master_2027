@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { NodeKind } from "@/content/types";
+import type { NodeKind, PracticeKind } from "@/content/types";
 import { Glyph } from "./Glyph";
 import { cssVars } from "@/lib/css";
 import { useProgress } from "@/lib/progress";
@@ -22,11 +22,13 @@ export function LessonCard(props: { slug: string; title: string; summary: string
   );
 }
 
-export function PracticeCard(props: { kind: "incident" | "weak" | "quiz"; id: string; title: string; blurb: string; level: string; minutes: number; lessonTitle: string }) {
+const PRACTICE_ICON: Record<PracticeKind, NodeKind> = { incident: "monitor", weak: "shield", quiz: "doc", cards: "doc", match: "key", order: "queue", sort: "lb", speed: "cache" };
+
+export function PracticeCard(props: { kind: PracticeKind; id: string; title: string; blurb: string; level: string; minutes: number; lessonTitle: string }) {
   const p = useProgress().practice[props.id];
   return (
     <Link href={`/praticar/${props.id}`} className="card">
-      <span className="card-ic"><Glyph kind={props.kind === "incident" ? "monitor" : props.kind === "weak" ? "shield" : "doc"} size={26} /></span>
+      <span className="card-ic"><Glyph kind={PRACTICE_ICON[props.kind]} size={26} /></span>
       <h3>{props.title}</h3>
       <p>{props.blurb}</p>
       <div className="meta">
