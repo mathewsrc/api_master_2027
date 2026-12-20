@@ -142,6 +142,21 @@ for (const p of PRACTICE) {
     if (p.budget >= p.clues.length || p.budget < 2) err(`${ctx}: orçamento de pistas inválido`);
     if (p.clues.filter((c) => c.relevant).length < 2 || p.clues.filter((c) => c.relevant).length > p.budget) err(`${ctx}: pistas relevantes devem ser de 2 até o orçamento`);
     if (p.answer < 0 || p.answer >= p.options.length) err(`${ctx}: resposta fora do intervalo`);
+  } else if (p.kind === "contract") {
+    const seen = new Set<string>();
+    if (p.stages.length < 3) err(`${ctx}: precisa de pelo menos 3 etapas`);
+    p.stages.forEach((st, si) => {
+      st.requirements.length >= 1 || err(`${ctx}: etapa ${si + 1} sem requisitos`);
+      st.decisions.length >= 1 || err(`${ctx}: etapa ${si + 1} sem decisões`);
+      st.decisions.forEach((d) => {
+        if (seen.has(d.id)) err(`${ctx}: decisão repetida "${d.id}"`);
+        if (d.replaces && !seen.has(d.replaces)) err(`${ctx}: ${d.id} substitui "${d.replaces}", que não veio antes`);
+        if (d.options.length < 3) err(`${ctx}: ${d.id} com menos de 3 opções`);
+        if (new Set(d.options.map((o) => o.yaml)).size !== d.options.length) err(`${ctx}: ${d.id} com opções iguais`);
+        seen.add(d.id);
+      });
+    });
+    if (seen.size < 8) err(`${ctx}: poucas decisões (${seen.size})`);
   } else if (p.kind === "memory") {
     if (p.pairs.length < 6 || p.pairs.length > 8) err(`${ctx}: o jogo da memória usa de 6 a 8 pares`);
     const all = p.pairs.flatMap((x) => [x.a, x.b]);
