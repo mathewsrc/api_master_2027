@@ -55,7 +55,9 @@ src/
     practice.ts           exercícios clássicos
     practice-games.ts     exercícios gamificados (cards, match, order, sort, speed)
     practice-games2.ts    primeiras dinâmicas de bug, cloze, request, duel, arch e log
-    practice-games3..5.ts mais exercícios de cada dinâmica (10 ou mais por tipo)
+    practice-games3..5.ts mais exercícios de cada dinâmica (20 ou mais por tipo)
+    practice-h.ts         helpers compartilhados dos exercícios
+    practice-adv1..7.ts   exercícios avançados (GraphQL, webhooks, saga e outbox, mTLS, DPoP, cache HTTP, rate limiting, multi-tenancy, SLO)
     cheatsheets.ts        folhas de consulta
     types.ts              modelo de dados
   lib/                    progresso (localStorage) e resolução de cena
