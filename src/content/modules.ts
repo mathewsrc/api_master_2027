@@ -11,4 +11,6 @@ export const MODULES: Module[] = [
   { id: "openapi", icon: "doc", number: "08", title: "OpenAPI e design-first", color: "#4a7f2b" },
   { id: "aws", icon: "cdn", number: "09", title: "APIs na AWS", color: "#e08a00" },
   { id: "kong", icon: "gateway", number: "10", title: "APIs com Kong", color: "#0a8f9c" },
+  { id: "dominio", icon: "doc", number: "11", title: "Do domínio ao código", color: "#9a6b1f" },
+  { id: "programa", icon: "shield", number: "12", title: "Programa de segurança e ameaças", color: "#2b6f8a" },
 ];

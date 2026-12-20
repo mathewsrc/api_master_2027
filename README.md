@@ -13,6 +13,10 @@ Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiti
 | 08 OpenAPI e design-first | Anatomia do OpenAPI, JSON Schema e composição, design-first, coleções (filtros, paginação, ordenação), erros com problem+json, versionamento e checklist de lançamento |
 | 09 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda, observabilidade e resiliência |
 | 10 APIs com Kong | Services, routes e plugins, autenticação, rate limiting, produção e observabilidade |
+| 11 Do domínio ao código | Modelagem de domínio, mocks e geração de código, mudanças no contrato com Git, experiência do desenvolvedor |
+| 12 Programa de segurança e ameaças | Programa de segurança, inventário e consumo inseguro, FAPI e open banking, DDoS e denial of wallet |
+
+A aba Praticar tem, além dos jogos anteriores, aventuras (histórias com ramificações), conserte o código, detetive, termo (estilo Wordle) e memória. A lista de pontos que ainda faltam explorar está em `docs/lacunas-praticar.md`.
 
 Os módulos 07 e 08 foram revisados com base nos livros *Secure APIs* (José Haro Peralta) e *Designing APIs with Swagger and OpenAPI* (Ponelat e Rosenstock). O texto é original; os livros são a referência para aprofundar.
 
