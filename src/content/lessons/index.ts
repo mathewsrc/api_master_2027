@@ -12,6 +12,19 @@ import { jwt } from "./jwt";
 import { autorizacaoBola } from "./autorizacao-bola";
 import { owaspApiTop10 } from "./owasp-api-top-10";
 import { governancaDeApis } from "./governanca-de-apis";
+import { modelagemDeAmeacas } from "./modelagem-de-ameacas";
+import { zeroTrustEValidacao } from "./zero-trust-e-validacao";
+import { boplaEBfla } from "./bopla-e-bfla";
+import { designSeguroDeSchemas } from "./design-seguro-de-schemas";
+import { abusoDeFluxosESsrf } from "./abuso-de-fluxos-e-ssrf";
+import { tokensVinculadosEOidc } from "./tokens-vinculados-e-oidc";
+import { deteccaoETestesDeSeguranca } from "./deteccao-e-testes-de-seguranca";
+import { openapiAnatomia } from "./openapi-anatomia";
+import { jsonSchemaEComposicao } from "./json-schema-e-composicao";
+import { designFirst } from "./design-first";
+import { colecoesFiltrosPaginacao } from "./colecoes-filtros-paginacao";
+import { errosProblemJson } from "./erros-problem-json";
+import { versionamentoEChecklist } from "./versionamento-e-checklist";
 import { awsMapaDeApis } from "./aws-mapa-de-apis";
 import { awsThrottlingEPlanos } from "./aws-throttling-e-planos";
 import { awsAutenticacao } from "./aws-autenticacao";
@@ -38,6 +51,19 @@ export const LESSONS: Lesson[] = [
   autorizacaoBola,
   owaspApiTop10,
   governancaDeApis,
+  modelagemDeAmeacas,
+  zeroTrustEValidacao,
+  boplaEBfla,
+  designSeguroDeSchemas,
+  abusoDeFluxosESsrf,
+  tokensVinculadosEOidc,
+  deteccaoETestesDeSeguranca,
+  openapiAnatomia,
+  jsonSchemaEComposicao,
+  designFirst,
+  colecoesFiltrosPaginacao,
+  errosProblemJson,
+  versionamentoEChecklist,
   awsMapaDeApis,
   awsThrottlingEPlanos,
   awsAutenticacao,

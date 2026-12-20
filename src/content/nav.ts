@@ -1,3 +1,4 @@
+import type { NodeKind } from "./types";
 import { MODULES } from "./modules";
 import { LESSONS } from "./lessons";
 import { PRACTICE } from "./practice";
@@ -5,6 +6,7 @@ import { CHEATSHEETS } from "./cheatsheets";
 
 export interface NavModule {
   id: string;
+  icon: NodeKind;
   number: string;
   title: string;
   color: string;

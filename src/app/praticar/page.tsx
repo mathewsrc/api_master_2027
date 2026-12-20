@@ -27,7 +27,7 @@ export default function PracticePage() {
           <p>{g.text}</p>
           <div className="cards">
             {PRACTICE.filter((p) => p.kind === g.kind).map((p) => (
-              <PracticeCard key={p.id} id={p.id} title={p.title} blurb={p.blurb} level={p.level} minutes={p.minutes} lessonTitle={LESSONS.find((l) => l.slug === p.lesson)?.title ?? ""} />
+              <PracticeCard key={p.id} kind={p.kind} id={p.id} title={p.title} blurb={p.blurb} level={p.level} minutes={p.minutes} lessonTitle={LESSONS.find((l) => l.slug === p.lesson)?.title ?? ""} />
             ))}
           </div>
         </section>

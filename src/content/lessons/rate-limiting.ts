@@ -18,7 +18,7 @@ export const rateLimiting: Lesson = {
   ],
   baseNodes: [
     { id: "users", kind: "user", label: "Usuários reais", x: 100, y: 110 },
-    { id: "script", kind: "client", label: "Script", x: 100, y: 330, badge: "com bug" },
+    { id: "script", kind: "bot", label: "Script", x: 100, y: 330, badge: "com bug" },
     { id: "gw", kind: "gateway", label: "Gateway", x: 390, y: 220 },
     { id: "api", kind: "server", label: "API", x: 680, y: 220 },
     { id: "redis", kind: "cache", label: "Contador (Redis)", x: 390, y: 60 },

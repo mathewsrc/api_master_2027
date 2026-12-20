@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import type { NodeKind } from "@/content/types";
+import { Glyph } from "./Glyph";
 import { cssVars } from "@/lib/css";
 import { useProgress } from "@/lib/progress";
 
-export function LessonCard(props: { slug: string; title: string; summary: string; level: string; minutes: number; steps: number; color: string }) {
+export function LessonCard(props: { slug: string; title: string; summary: string; level: string; minutes: number; steps: number; color: string; icon: NodeKind }) {
   const p = useProgress().lessons[props.slug];
   return (
     <Link href={`/aprender/${props.slug}`} className="card" style={cssVars({ "--c": props.color })}>
+      <span className="card-ic"><Glyph kind={props.icon} size={26} /></span>
       <h3>{props.title}</h3>
       <p>{props.summary}</p>
       <div className="meta">
@@ -19,10 +22,11 @@ export function LessonCard(props: { slug: string; title: string; summary: string
   );
 }
 
-export function PracticeCard(props: { id: string; title: string; blurb: string; level: string; minutes: number; lessonTitle: string }) {
+export function PracticeCard(props: { kind: "incident" | "weak" | "quiz"; id: string; title: string; blurb: string; level: string; minutes: number; lessonTitle: string }) {
   const p = useProgress().practice[props.id];
   return (
     <Link href={`/praticar/${props.id}`} className="card">
+      <span className="card-ic"><Glyph kind={props.kind === "incident" ? "monitor" : props.kind === "weak" ? "shield" : "doc"} size={26} /></span>
       <h3>{props.title}</h3>
       <p>{props.blurb}</p>
       <div className="meta">

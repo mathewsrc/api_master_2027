@@ -21,7 +21,7 @@ export const awsThrottlingEPlanos: Lesson = {
     { id: "pro", kind: "client", label: "Cliente pago", x: 100, y: 330 },
     { id: "gw", kind: "gateway", label: "API Gateway", x: 390, y: 220 },
     { id: "fn", kind: "service", label: "Lambda", x: 680, y: 220 },
-    { id: "plan", kind: "doc", label: "Usage plan", x: 390, y: 60 },
+    { id: "plan", kind: "key", label: "Usage plan", x: 390, y: 60 },
   ],
   steps: [
     {

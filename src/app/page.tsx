@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/Glyph";
 import Link from "next/link";
 import { cssVars } from "@/lib/css";
 import { MODULES } from "@/content/modules";
@@ -28,12 +29,13 @@ export default function Home() {
         return (
           <section className="mod-block" key={m.id} style={cssVars({ "--c": m.color })}>
             <div className="mod-head">
+              <span className="mod-ic big"><Glyph kind={m.icon} size={28} animated /></span>
               <span className="num">{m.number}</span>
               <h2>{m.title}</h2>
             </div>
             <div className="cards">
               {lessons.map((l) => (
-                <LessonCard key={l.slug} slug={l.slug} title={l.title} summary={l.summary} level={l.level} minutes={l.minutes} steps={l.steps.length} color={m.color} />
+                <LessonCard key={l.slug} slug={l.slug} title={l.title} summary={l.summary} level={l.level} minutes={l.minutes} steps={l.steps.length} color={m.color} icon={m.icon} />
               ))}
             </div>
           </section>

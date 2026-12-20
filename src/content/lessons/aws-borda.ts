@@ -19,7 +19,7 @@ export const awsBorda: Lesson = {
   baseNodes: [
     { id: "net", kind: "user", label: "Internet", x: 100, y: 220 },
     { id: "cdn", kind: "cdn", label: "CloudFront", x: 390, y: 60 },
-    { id: "waf", kind: "gateway", label: "AWS WAF", x: 390, y: 220 },
+    { id: "waf", kind: "shield", label: "AWS WAF", x: 390, y: 220 },
     { id: "gw", kind: "gateway", label: "API Gateway", x: 680, y: 220 },
     { id: "app", kind: "server", label: "Backend (VPC)", x: 680, y: 380 },
   ],

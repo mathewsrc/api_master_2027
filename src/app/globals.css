@@ -68,7 +68,6 @@ pre { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radi
 .mod { margin-bottom: 4px; }
 .mod > button { width: 100%; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14.5px; text-align: left; }
 .mod > button:hover { background: var(--panel-2); }
-.mod .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
 .mod .count { margin-left: auto; font: 500 12px var(--font-mono); color: var(--muted); }
 .mod ul { list-style: none; margin: 2px 0 6px 18px; padding: 0 0 0 10px; border-left: 2px solid var(--line); }
 .mod li a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 14px; }
@@ -222,3 +221,73 @@ svg.scene .mark-bad .node-card { stroke: var(--bad); stroke-width: 3.2; fill: co
 .search-box li small { display: block; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Ícones animados ---------- */
+.ic *, .glyph * { transform-box: fill-box; transform-origin: center; }
+.mod-ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; color: #fff; background: var(--c); flex: none; }
+.mod-ic.big { width: 44px; height: 44px; border-radius: 12px; }
+.mod-ic.big svg { width: 28px; height: 28px; }
+.card-ic { position: absolute; right: 12px; top: 12px; color: var(--c, var(--accent)); opacity: .85; }
+.card:hover .glyph, .mod > button:hover .glyph, .mod-ic .glyph-live { --live: 1; }
+
+/* Nos diagramas, os ícones estão sempre vivos. Nos cartões, vivem ao passar o mouse e no módulo aberto. */
+svg.scene .ic .a-head { animation: ic-bob 3.2s ease-in-out infinite; }
+svg.scene .ic .a-dot { animation: ic-blink 2.4s ease-in-out infinite; }
+svg.scene .ic .a-cursor { stroke-dasharray: 6; animation: ic-type 2.4s steps(6) infinite; }
+svg.scene .ic .a-led { fill: currentColor; stroke: none; animation: ic-blink 1.6s steps(2, jump-none) infinite; }
+svg.scene .ic .a-led2 { animation-delay: .5s; }
+svg.scene .ic .a-core { animation: ic-pulse 2.2s ease-in-out infinite; }
+svg.scene .ic .a-band { stroke-dasharray: 5 3; animation: ic-flow 2.4s linear infinite; }
+svg.scene .ic .a-bolt { animation: ic-flash 2.6s ease-in-out infinite; }
+svg.scene .ic .a-leaf { animation: ic-pulse 2.1s ease-in-out infinite; }
+svg.scene .ic .a-l2 { animation-delay: .35s; } svg.scene .ic .a-l3 { animation-delay: .7s; }
+svg.scene .ic .a-door { animation: ic-door 3s ease-in-out infinite; }
+svg.scene .ic .a-q { animation: ic-queue 2.4s ease-in-out infinite; }
+svg.scene .ic .a-q2 { animation-delay: .25s; } svg.scene .ic .a-q3 { animation-delay: .5s; }
+svg.scene .ic .a-shackle { animation: ic-shackle 3.4s ease-in-out infinite; }
+svg.scene .ic .a-mer { stroke-dasharray: 3 2; animation: ic-flow 5s linear infinite; }
+svg.scene .ic-attacker { animation: ic-shake 1.4s ease-in-out infinite; }
+svg.scene .ic .a-beat { stroke-dasharray: 30; animation: ic-beat 2.6s linear infinite; }
+svg.scene .ic .a-line { stroke-dasharray: 6; animation: ic-type 3s ease-in-out infinite; }
+svg.scene .ic .a-line2 { animation-delay: .4s; }
+svg.scene .ic .a-check { stroke-dasharray: 12; animation: ic-draw 2.8s ease-in-out infinite; }
+svg.scene .ic .a-keyturn { animation: ic-turn 3s ease-in-out infinite; }
+svg.scene .ic .a-eye { animation: ic-blink 3s ease-in-out infinite; }
+svg.scene .ic-bot { animation: ic-bob 1.8s ease-in-out infinite; }
+
+/* Intensidade por tom: o que está em perigo se mexe mais depressa. */
+svg.scene .tone-bad .ic * { animation-duration: .9s !important; }
+svg.scene .tone-bad .ic-attacker { animation-duration: .5s !important; }
+
+/* Versão para cartões e trilha: só com o mouse por cima ou quando "animated" estiver ativo. */
+.glyph .ic *, .glyph .ic { animation-play-state: paused !important; }
+.card:hover .glyph .ic *, .card:hover .glyph .ic, .mod > button:hover .glyph .ic *, .mod > button:hover .glyph .ic, .glyph-live .ic *, .glyph-live .ic { animation-play-state: running !important; }
+.glyph .ic .a-head { animation: ic-bob 3.2s ease-in-out infinite; }
+.glyph .ic .a-dot, .glyph .ic .a-eye { animation: ic-blink 2.4s ease-in-out infinite; }
+.glyph .ic .a-cursor, .glyph .ic .a-line { stroke-dasharray: 6; animation: ic-type 2.4s steps(6) infinite; }
+.glyph .ic .a-led { fill: currentColor; stroke: none; animation: ic-blink 1.6s steps(2, jump-none) infinite; }
+.glyph .ic .a-core, .glyph .ic .a-leaf { animation: ic-pulse 2.2s ease-in-out infinite; }
+.glyph .ic .a-band, .glyph .ic .a-mer { stroke-dasharray: 5 3; animation: ic-flow 2.4s linear infinite; }
+.glyph .ic .a-bolt { animation: ic-flash 2.6s ease-in-out infinite; }
+.glyph .ic .a-door { animation: ic-door 3s ease-in-out infinite; }
+.glyph .ic .a-q { animation: ic-queue 2.4s ease-in-out infinite; }
+.glyph .ic .a-shackle { animation: ic-shackle 3.4s ease-in-out infinite; }
+.glyph .ic-attacker, .glyph .ic-bot { animation: ic-shake 1.4s ease-in-out infinite; }
+.glyph .ic .a-beat { stroke-dasharray: 30; animation: ic-beat 2.6s linear infinite; }
+.glyph .ic .a-check { stroke-dasharray: 12; animation: ic-draw 2.8s ease-in-out infinite; }
+.glyph .ic .a-keyturn { animation: ic-turn 3s ease-in-out infinite; }
+
+@keyframes ic-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+@keyframes ic-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes ic-type { 0% { stroke-dashoffset: 6; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ic-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes ic-flow { to { stroke-dashoffset: -16; } }
+@keyframes ic-flash { 0%, 70%, 100% { opacity: 1; } 78% { opacity: .2; } 86% { opacity: 1; } 92% { opacity: .4; } }
+@keyframes ic-door { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.72); } }
+@keyframes ic-queue { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.6px); } }
+@keyframes ic-shackle { 0%, 60%, 100% { transform: translateY(0); } 72% { transform: translateY(-1.8px); } 84% { transform: translateY(0); } }
+@keyframes ic-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(3deg); } }
+@keyframes ic-beat { from { stroke-dashoffset: 30; } to { stroke-dashoffset: -30; } }
+@keyframes ic-draw { 0% { stroke-dashoffset: 12; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -12; } }
+@keyframes ic-turn { 0%, 55%, 100% { transform: rotate(0); } 70% { transform: rotate(-22deg); } 85% { transform: rotate(8deg); } }
+.card .card-ic + h3 { padding-right: 34px; }
