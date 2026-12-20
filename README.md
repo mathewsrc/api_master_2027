@@ -1,8 +1,16 @@
 # API Master
 
-Curso interativo em português sobre **APIs, segurança, confiabilidade e governança**. Cada lição é um diagrama animado que você percorre passo a passo. Há exercícios (incidentes, ponto fraco, verificações rápidas), cheatsheets e busca (`Ctrl K`). O progresso fica salvo no navegador.
+Curso interativo em português sobre **APIs, segurança, confiabilidade, governança, APIs na AWS e APIs com Kong**. Cada lição é um diagrama animado que você percorre passo a passo. Há exercícios (incidentes, ponto fraco, verificações rápidas), cheatsheets e busca (`Ctrl K`). O progresso fica salvo no navegador.
 
 Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiting, OAuth, JWT, token, endpoint, gateway, retry, timeout, cache.
+
+## Trilha
+
+| Módulo | Lições |
+| --- | --- |
+| 01 a 06 | Fundamentos, escala, contratos, confiabilidade, segurança e governança (13 lições) |
+| 07 APIs na AWS | Mapa das APIs, stages e usage plans, authorizers, borda (WAF, CloudFront, APIs privadas), observabilidade e resiliência |
+| 08 APIs com Kong | Services, routes e plugins, autenticação, rate limiting, produção (decK, DB-less, hybrid) e observabilidade |
 
 ## Rodar localmente
 
