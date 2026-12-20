@@ -405,3 +405,10 @@ kbd { font: inherit; font-size: 12px; border: 1px solid var(--line); border-bott
 .toast { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 32px rgba(0,0,0,.25); animation: pop .35s ease; }
 .toast b { display: block; } .toast span { color: var(--muted); font-size: 13px; }
 .game-wrap .row, .celebrate .row, .order-grid .row { gap: 10px; flex-wrap: wrap; }
+
+/* abas por tipo de exercício */
+.ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 4px; position: sticky; top: 0; z-index: 5; padding: 8px 0; background: var(--bg, inherit); }
+.ptabs button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.ptabs button:hover { color: var(--ink); border-color: var(--accent); }
+.ptabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ptabs small { opacity: .75; font-size: 12px; }
