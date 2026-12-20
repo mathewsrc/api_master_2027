@@ -19,6 +19,7 @@ import ArchBuilder from "./practice/ArchBuilder";
 import LogDebug from "./practice/LogDebug";
 import StoryGame from "./practice/StoryGame";
 import PatchGame from "./practice/PatchGame";
+import ContractGame from "./practice/ContractGame";
 import TermGame from "./practice/TermGame";
 import DetectiveGame from "./practice/DetectiveGame";
 import MemoryGame from "./practice/MemoryGame";
@@ -251,6 +252,8 @@ export default function PracticeRunner({ item, lessonTitle, lessonSlug }: { item
           <LogDebug item={item} nextHref={nextHref} />
         ) : item.kind === "story" ? (
           <StoryGame item={item} nextHref={nextHref} />
+        ) : item.kind === "contract" ? (
+          <ContractGame item={item} nextHref={nextHref} />
         ) : item.kind === "patch" ? (
           <PatchGame item={item} nextHref={nextHref} />
         ) : item.kind === "term" ? (

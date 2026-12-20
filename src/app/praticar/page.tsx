@@ -11,6 +11,7 @@ const GROUPS: PracticeGroup[] = [
   { kind: "incident", label: "Incidentes", icon: "monitor", title: "Resolva o incidente", text: "Algo está pegando fogo. Escolha uma correção e veja o que ela faz com o sistema." },
   { kind: "weak", label: "Ponto fraco", icon: "shield", title: "Ache o ponto fraco", text: "O diagrama é a pergunta: clique nas partes que cedem primeiro." },
   { kind: "story", label: "Aventura", icon: "user", title: "Aventuras", text: "Histórias em que cada decisão tem consequência. Há finais bons, medianos e ruins." },
+  { kind: "contract", label: "Monte o contrato", icon: "doc", title: "Monte o contrato", text: "Receba um contexto de negócio e escreva o OpenAPI certo. A cada etapa chegam requisitos novos e o contrato evolui." },
   { kind: "patch", label: "Conserte o código", icon: "bot", title: "Conserte o código", text: "Para cada linha problemática, escolha a correção certa e veja o código melhorar." },
   { kind: "detective", label: "Detetive", icon: "monitor", title: "Detetive de incidentes", text: "Você tem poucas pistas. Escolha bem o que abrir e aponte a causa." },
   { kind: "term", label: "Decifre o termo", icon: "key", title: "Decifre o termo", text: "Adivinhe a palavra em seis tentativas, com dicas que aparecem a cada erro." },

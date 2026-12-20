@@ -16,7 +16,7 @@ Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiti
 | 11 Do domínio ao código | Modelagem de domínio, mocks e geração de código, mudanças no contrato com Git, experiência do desenvolvedor |
 | 12 Programa de segurança e ameaças | Programa de segurança, inventário e consumo inseguro, FAPI e open banking, DDoS e denial of wallet |
 
-A aba Praticar tem, além dos jogos anteriores, aventuras (histórias com ramificações), conserte o código, detetive, termo (estilo Wordle) e memória. A lista de pontos que ainda faltam explorar está em `docs/lacunas-praticar.md`.
+A aba Praticar tem, além dos jogos anteriores, aventuras (histórias com ramificações), conserte o código, detetive, termo (estilo Wordle), memória e monte o contrato (escreva um OpenAPI que evolui a cada etapa, em 10 cenários de negócio). A lista de pontos que ainda faltam explorar está em `docs/lacunas-praticar.md`.
 
 Os módulos 07 e 08 foram revisados com base nos livros *Secure APIs* (José Haro Peralta) e *Designing APIs with Swagger and OpenAPI* (Ponelat e Rosenstock). O texto é original; os livros são a referência para aprofundar.
 
@@ -56,6 +56,7 @@ src/
     practice-games.ts     exercícios gamificados (cards, match, order, sort, speed)
     practice-games2.ts    primeiras dinâmicas de bug, cloze, request, duel, arch e log
     practice-games3..5.ts mais exercícios de cada dinâmica (20 ou mais por tipo)
+    practice-ct*.ts       contratos evolutivos (monte o contrato), com helpers em practice-ct-h.ts
     practice-h.ts         helpers compartilhados dos exercícios
     practice-adv1..7.ts   exercícios avançados (GraphQL, webhooks, saga e outbox, mTLS, DPoP, cache HTTP, rate limiting, multi-tenancy, SLO)
     cheatsheets.ts        folhas de consulta

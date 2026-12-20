@@ -345,7 +345,29 @@ export interface Memory extends GameBase {
   pairs: { a: string; b: string }[];
 }
 
-export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed | Bug | Cloze | RequestSim | Duel | Arch | LogHunt | Story | Patch | Term | Detective | Memory;
+/** Onde cada trecho entra no documento OpenAPI. */
+export type ContractWhere = "top" | "paths" | "schemas" | "parameters" | "responses" | "securitySchemes";
+
+export interface ContractDecision {
+  id: string;
+  where: ContractWhere;
+  /** Id de uma decisão anterior cujo trecho este substitui (o contrato evolui). */
+  replaces?: string;
+  question: string;
+  /** A primeira opção é a correta (a tela embaralha). */
+  options: { yaml: string; why: string }[];
+}
+
+/** Contrato evolutivo: a cada etapa chegam requisitos novos e o OpenAPI cresce com as escolhas certas. */
+export interface Contract extends GameBase {
+  kind: "contract";
+  context: string;
+  /** Linhas iniciais do documento (openapi, info, servers). */
+  header: string;
+  stages: { label: string; requirements: string[]; decisions: ContractDecision[] }[];
+}
+
+export type PracticeItem = Incident | WeakPoint | Quiz | Flashcards | Match | Order | Sort | Speed | Bug | Cloze | RequestSim | Duel | Arch | LogHunt | Story | Patch | Term | Detective | Memory | Contract;
 export type PracticeKind = PracticeItem["kind"];
 
 export interface CheatCard {
