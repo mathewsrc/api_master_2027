@@ -6,6 +6,13 @@ import { GAME_PRACTICE_4 } from "./practice-games4";
 import { GAME_PRACTICE_5 } from "./practice-games5";
 import { GAME_PRACTICE_6 } from "./practice-games6";
 import { GAME_PRACTICE_7 } from "./practice-games7";
+import { ADV_1 } from "./practice-adv1";
+import { ADV_2 } from "./practice-adv2";
+import { ADV_3 } from "./practice-adv3";
+import { ADV_4 } from "./practice-adv4";
+import { ADV_5 } from "./practice-adv5";
+import { ADV_6 } from "./practice-adv6";
+import { ADV_7 } from "./practice-adv7";
 
 const BASE_PRACTICE: PracticeItem[] = [
   /* ---------- Incidentes ---------- */
@@ -754,4 +761,4 @@ const BASE_PRACTICE: PracticeItem[] = [
   },
 ];
 
-export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE, ...GAME_PRACTICE_2, ...GAME_PRACTICE_3, ...GAME_PRACTICE_4, ...GAME_PRACTICE_5, ...GAME_PRACTICE_6, ...GAME_PRACTICE_7];
+export const PRACTICE: PracticeItem[] = [...BASE_PRACTICE, ...GAME_PRACTICE, ...GAME_PRACTICE_2, ...GAME_PRACTICE_3, ...GAME_PRACTICE_4, ...GAME_PRACTICE_5, ...GAME_PRACTICE_6, ...GAME_PRACTICE_7, ...ADV_1, ...ADV_2, ...ADV_3, ...ADV_4, ...ADV_5, ...ADV_6, ...ADV_7];
