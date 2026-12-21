@@ -3,6 +3,7 @@ import { MODULES } from "./modules";
 import { LESSONS } from "./lessons";
 import { PRACTICE } from "./practice";
 import { CHEATSHEETS } from "./cheatsheets";
+import { GLOSSARY } from "./glossary";
 
 export interface NavModule {
   id: string;
@@ -41,6 +42,7 @@ export function buildSearch(): SearchEntry[] {
       href: `/praticar/${p.id}`,
       text: [p.title, p.blurb].join(" "),
     })),
+    ...GLOSSARY.map((t) => ({ title: t.termo, hint: "Glossário", href: `/glossario#${t.id}`, text: `${t.termo} ${t.match.join(" ")} ${t.def}` })),
     ...CHEATSHEETS.map((c) => ({
       title: c.title,
       hint: "Cheatsheet",

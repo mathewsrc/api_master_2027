@@ -38,6 +38,8 @@ export default function PracticeTabs({ groups, items }: { groups: PracticeGroup[
 
   const choose = (t: Tab) => {
     setTab(t);
+    // No celular, leva o olhar para a lista de exercícios depois de filtrar.
+    if (window.matchMedia("(max-width: 760px)").matches) requestAnimationFrame(() => document.querySelector(".group")?.scrollIntoView({ behavior: "smooth", block: "start" }));
     history.replaceState(null, "", t === "all" ? "/praticar" : `#${t}`);
   };
 
