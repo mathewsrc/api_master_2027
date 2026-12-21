@@ -6,6 +6,8 @@ import Scene from "./Scene";
 import { resolveScene } from "@/lib/scene";
 import { markLessonStep } from "@/lib/progress";
 import type { Lesson } from "@/content/types";
+import { PLAIN } from "@/content/plain";
+import { annotate, termsIn, termById } from "@/content/glossary";
 
 interface Props {
   lesson: Lesson;
@@ -69,6 +71,20 @@ export default function LessonPlayer({ lesson, moduleTitle, moduleNumber, lesson
   const s = lesson.steps[step];
   const stepKey = `${step}-${replayKey}`;
   const learned = Math.floor(((seen + 1) / total) * lesson.learn.length);
+  const plain = PLAIN[lesson.slug];
+  const [openTerm, setOpenTerm] = useState<string | null>(null);
+  useEffect(() => setOpenTerm(null), [step]);
+  // Os termos técnicos de cada passo viram botões: tocar mostra a definição.
+  const text = useMemo(() => {
+    const used = new Set<string>();
+    return { body: s.body.map((p) => annotate(p, used)), idea: s.idea ? annotate(s.idea, used) : "", watch: s.watch ? annotate(s.watch, used) : "" };
+  }, [s]);
+  const lessonTerms = useMemo(() => termsIn(lesson.steps.flatMap((x) => [...x.body, x.idea ?? "", x.watch ?? ""])), [lesson]);
+  const term = openTerm ? termById(openTerm) : null;
+  const onExplainClick = (e: { target: EventTarget }) => {
+    const b = (e.target as HTMLElement).closest("button.gl") as HTMLElement | null;
+    if (b) setOpenTerm((cur) => (cur === b.dataset.t ? null : b.dataset.t ?? null));
+  };
 
   return (
     <div className="page">
@@ -88,6 +104,15 @@ export default function LessonPlayer({ lesson, moduleTitle, moduleNumber, lesson
           <span className="chip">{total} passos</span>
         </div>
       </div>
+
+      {plain ? (
+        <details className="plain" open>
+          <summary>Em palavras simples</summary>
+          <p>{plain.simples}</p>
+          <p className="analogy"><b>Uma comparação:</b> {plain.analogia}</p>
+          {plain.antes ? <p className="before"><b>Antes de começar:</b> {plain.antes}</p> : null}
+        </details>
+      ) : null}
 
       <div className="lesson">
         <div>
@@ -119,7 +144,7 @@ export default function LessonPlayer({ lesson, moduleTitle, moduleNumber, lesson
         </div>
 
         <aside className="side-panel">
-          <div className="explain">
+          <div className="explain" onClick={onExplainClick}>
             <div className="top">
               <span>
                 Passo {step + 1} / {total}
@@ -127,19 +152,26 @@ export default function LessonPlayer({ lesson, moduleTitle, moduleNumber, lesson
               <span className={`tag ${s.tag}`}>{TAG_LABEL[s.tag]}</span>
             </div>
             <h2>{s.title}</h2>
-            {s.body.map((p, i) => (
+            {term ? (
+              <div className="gloss-pop" role="note">
+                <b>{term.termo}</b>
+                <span>{term.def}</span>
+                <button type="button" onClick={() => setOpenTerm(null)} aria-label="Fechar definição">×</button>
+              </div>
+            ) : null}
+            {text.body.map((p, i) => (
               <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
             ))}
             {s.idea ? (
               <div className="callout">
                 <b>Ideia-chave</b>
-                <span dangerouslySetInnerHTML={{ __html: s.idea }} />
+                <span dangerouslySetInnerHTML={{ __html: text.idea }} />
               </div>
             ) : null}
             {s.watch ? (
               <div className="callout watch">
                 <b>Atenção</b>
-                <span dangerouslySetInnerHTML={{ __html: s.watch }} />
+                <span dangerouslySetInnerHTML={{ __html: text.watch }} />
               </div>
             ) : null}
             <div className="nav-row">
@@ -164,6 +196,20 @@ export default function LessonPlayer({ lesson, moduleTitle, moduleNumber, lesson
               ))}
             </ul>
           </div>
+          {lessonTerms.length ? (
+            <details className="learn terms">
+              <summary>Termos desta lição ({lessonTerms.length})</summary>
+              <dl>
+                {lessonTerms.map((t) => (
+                  <div key={t.id}>
+                    <dt>{t.termo}</dt>
+                    <dd>{t.def}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/glossario">Ver o glossário completo →</Link>
+            </details>
+          ) : null}
         </aside>
       </div>
 

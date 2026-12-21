@@ -412,6 +412,11 @@ kbd { font: inherit; font-size: 12px; border: 1px solid var(--line); border-bott
 .ptabs button:hover { color: var(--ink); border-color: var(--accent); }
 .ptabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ptabs small { opacity: .75; font-size: 12px; }
+/* Celular: os filtros ocupavam a tela inteira. Viram uma única faixa que rola para o lado, sem ficar fixa. */
+@media (max-width: 760px) {
+  .ptabs { position: static; flex-wrap: nowrap; overflow-x: auto; margin: 14px -4px 4px; padding: 6px 4px 10px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .ptabs button { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; font-size: 13.5px; scroll-snap-align: start; }
+}
 
 /* ---------- Segunda leva de dinâmicas ---------- */
 .codebox { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow-x: auto; padding: 6px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
@@ -518,3 +523,24 @@ button.codeline:hover:not(:disabled) { background: var(--accent-soft); }
 .opt.snippet pre { margin: 0; font: inherit; font-size: 12.5px; white-space: pre; overflow-x: auto; }
 .ok-hint { color: var(--good); }
 @media (max-width: 960px) { .contract-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Ajuda para quem está começando ---------- */
+.plain { margin: 14px 0 6px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; }
+.plain summary { cursor: pointer; font-weight: 700; }
+.plain p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; }
+.plain .analogy, .plain .before { color: var(--ink); }
+.gl { all: unset; cursor: help; border-bottom: 1.5px dotted var(--accent); color: inherit; padding: 0 1px; }
+.gl:hover, .gl:focus-visible { background: var(--accent-soft); outline: none; }
+.gloss-pop { position: relative; display: flex; flex-direction: column; gap: 4px; background: var(--panel-2); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 34px 10px 12px; font-size: 14.5px; }
+.gloss-pop b { color: var(--accent); }
+.gloss-pop button { position: absolute; top: 6px; right: 8px; border: 0; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+details.terms summary { cursor: pointer; font-weight: 700; }
+details.terms dl { margin: 10px 0; display: grid; gap: 10px; }
+details.terms dt { font-weight: 700; font-size: 14px; }
+details.terms dd { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+details.terms a { font-size: 13.5px; }
+.glossary-search { width: 100%; max-width: 460px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font: inherit; margin: 10px 0 18px; }
+.glossary-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.glossary-list article { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 14px; }
+.glossary-list h3 { margin: 0 0 4px; font-size: 16px; }
+.glossary-list p { margin: 0; font-size: 14.5px; color: var(--muted); }

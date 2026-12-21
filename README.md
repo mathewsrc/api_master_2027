@@ -4,6 +4,8 @@ Curso interativo em português sobre **APIs, segurança, confiabilidade, governa
 
 Termos de uso comum no mercado ficam em inglês: API, load balancer, rate limiting, OAuth, JWT, token, endpoint, gateway, retry, timeout, cache.
 
+Para quem está começando: cada lição abre com "Em palavras simples" (explicação curta com uma comparação do dia a dia), os termos técnicos dos passos são sublinhados e mostram a definição ao toque, e há um glossário com 180 termos em `/glossario`.
+
 ## Trilha
 
 | Módulo | Lições |

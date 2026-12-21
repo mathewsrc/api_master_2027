@@ -63,6 +63,7 @@ export default function Shell({ nav, search, children }: { nav: NavModule[]; sea
     { href: "/", label: "Aprender", active: path === "/" || path.startsWith("/aprender") },
     { href: "/praticar", label: "Praticar", active: path.startsWith("/praticar") },
     { href: "/cheatsheets", label: "Cheatsheets", active: path.startsWith("/cheatsheets") },
+    { href: "/glossario", label: "Glossário", active: path.startsWith("/glossario") },
   ];
 
   return (
